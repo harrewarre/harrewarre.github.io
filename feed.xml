@@ -7,6 +7,54 @@
     <description>Ramblings from a guy writing code and other stuff.</description>
     <language>en</language>
     <item>
+      <title>Switching from Linux to Mac</title>
+      <link>https://harre.dev/blog/switch-to-mac/</link>
+      <description>&lt;p&gt;You must be wondering... What on earth is this guy doing?!
+He&#39;s switching in the wrong direction!&lt;/p&gt;
+&lt;h2&gt;Why switch?&lt;/h2&gt;
+&lt;p&gt;I know, Linux is fine and great but I always felt a bit of friction in the general day to day stuff.
+Converting stuff from one office format to another, everything that&#39;s not dev tooling living in the browser and not being able to properly enroll into my employers corporate system so I had to sign into things way more often than enrolled devices.&lt;/p&gt;
+&lt;p&gt;It kinda wore me down and when I was up for a new device I decided to try a Mac (an M5 MacBook Pro to be specific).
+Before pulling the trigger I did do some upfront research and the switch, at least for my work would not change much since it&#39;s VSCode and terminal stuff for almost everything.
+So on that front, Linux to Mac was not bad at all, basically have to learn some new shortcut keys and that was it.&lt;/p&gt;
+&lt;h2&gt;The work-arounds&lt;/h2&gt;
+&lt;p&gt;When it comes to some of the native things on Mac... work-arounds were needed.&lt;/p&gt;
+&lt;h3&gt;Cmd-Tab&lt;/h3&gt;
+&lt;p&gt;The big one: &lt;s&gt;Alt&lt;/s&gt;Cmd-Tab behavior. What. The. Fuck. Apple! Of course it had to be something special. Apps stay running when you close them, fine, but when you then switch back to them using Cmd-Tab they don&#39;t pop back up again (they do &amp;quot;focus&amp;quot; I guess, because the top bar changes, but no window appears), oh-kay. If I minimize them, would it then work?? Nah.
+I could not get used to that, at all. It&#39;s just too embedded into my muscle memory and use it so often that this needed to be fixed.
+Thankfully I&#39;m not alone and there&#39;s a tool called &lt;a href=&quot;https://bettercmdtab.app/&quot;&gt;BetterCmdTab&lt;/a&gt; which makes it work like I want it to. Just at the default settings it fixed everything.&lt;/p&gt;
+&lt;h3&gt;Scrolling&lt;/h3&gt;
+&lt;p&gt;The other big one: Touchpad scrolling and mouse scrolling are the same setting! I&#39;m sure some of you are going to call me a weirdo, but I like the natural scrolling on the touchpad but my brain breaks when I do that on a scrollwheel.
+That nonsense had to go as well. Yet another tool! &lt;a href=&quot;https://linearmouse.app/&quot;&gt;LinearMouse&lt;/a&gt;. Same thing, installed it, looked at it once to set the proper scroll behavior and boom. Fixed.&lt;/p&gt;
+&lt;h3&gt;Window management&lt;/h3&gt;
+&lt;p&gt;I had already assumed that window management would be a bit of a step back after years of Pop!_OS automatic tiling but thankfully there&#39;s a tool that makes it at least somewhat better.
+&lt;a href=&quot;https://rectangleapp.com/&quot;&gt;Rectangle&lt;/a&gt; lets me move and arrange windows with shortcut keys so that&#39;s something. There&#39;s more advanced stuff out there but I&#39;ll try it like this first because I don&#39;t really want to overload on tools for things I can adjust to (like the whole Cmd, Option, Ctrl, fn circus).&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;This might all sound a bit like complaining, and I guess it is.
+macOS is just different and I went in expecting at least some of these things and I&#39;ll learn the new things along the way.&lt;/p&gt;
+&lt;h2&gt;The upsides&lt;/h2&gt;
+&lt;p&gt;A huge upside of this switch is that the hardware is just far superior to anything I&#39;ve had before. My Framework 13 was nice, but nothing like this.
+Battery life is really good, display is really good, touchpad is great, sound is insanely good.
+And on top of all that, this thing rips when you run small AI models locally! Great for playing around with GenAI.&lt;/p&gt;
+&lt;h2&gt;Gaming?&lt;/h2&gt;
+&lt;p&gt;I&#39;ve not tried to run any games on this thing just yet but I&#39;ll definitely try at some point.
+Probably not as good as Linux (yet?) but I&#39;m sure some stuff will work.&lt;/p&gt;
+&lt;h2&gt;Wrapping up&lt;/h2&gt;
+&lt;p&gt;Altogether it&#39;s a bit of an adjustment but probably not nearly as big of a jump if I&#39;d come from Windows to this.
+The choice to never touch Windows again was made a long time ago and Linux is still the OS of choice, even for gaming.
+For work tho, this will do perfectly fine with the help of some small tools.&lt;/p&gt;
+&lt;h2&gt;Links&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://bettercmdtab.app/&quot;&gt;BetterCmdTab&lt;/a&gt;: fixes Cmd-Tab so windows actually come back&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://linearmouse.app/&quot;&gt;LinearMouse&lt;/a&gt;: separate scroll settings for mouse and touchpad&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://rectangleapp.com/&quot;&gt;Rectangle&lt;/a&gt;: window snapping and arranging&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <pubDate>Tue, 29 Sep 2026 02:00:00 GMT</pubDate>
+      <dc:creator>Sander Harrewijnen</dc:creator>
+      <guid>https://harre.dev/blog/switch-to-mac/</guid>
+    </item>
+    <item>
       <title>Day-2 in the LLM age</title>
       <link>https://harre.dev/blog/day-2-llm-age/</link>
       <description>&lt;p&gt;A little while ago I gave a talk about what happens to a large organization once LLMs stop being a shiny novelty and start being &lt;em&gt;everywhere&lt;/em&gt;. Not the &amp;quot;look, it wrote a whole function!&amp;quot; phase, we&#39;re well past that. I mean the part that comes after: the tools are here, people are already using them, half of them without asking. So now what?&lt;/p&gt;
@@ -428,20 +476,6 @@ We&#39;re a bit all over the place with this one but I think the main message is
       <pubDate>Tue, 11 Mar 2025 01:00:00 GMT</pubDate>
       <dc:creator>Sander Harrewijnen</dc:creator>
       <guid>https://harre.dev/blog/chronicles-product-mindset/</guid>
-    </item>
-    <item>
-      <title>Cloud Native Chronicles - Balanced teams</title>
-      <link>https://harre.dev/blog/cloud-native-chronicles-balanced-teams/</link>
-      <description>&lt;h1&gt;Cloud Native Chronicles - Balanced teams&lt;/h1&gt;
-&lt;p&gt;The first episode is out! Johan and I talk about balanced teams.&lt;/p&gt;
-&lt;p&gt;In this episode of Cloud Native Chronicles, hosts Johan and Sander discuss the concept of balanced teams in cloud-native development.
-They explore the essential roles needed for effective product development, the risks associated with not validating products, and the challenges posed by siloed organizations.&lt;/p&gt;
-&lt;p&gt;The conversation emphasizes the importance of collaboration across disciplines and the need for leadership to drive cultural change within organizations.
-Key takeaways include the necessity of diverse skill sets in teams and the dangers of building products without user validation.&lt;/p&gt;
-&lt;iframe style=&quot;border-radius:12px&quot; src=&quot;https://open.spotify.com/embed/episode/0OxImLIsqO4G2lbQAKJTKY/video?utm_source=generator&amp;t=0&quot; width=&quot;624&quot; height=&quot;351&quot; frameBorder=&quot;0&quot; allowfullscreen=&quot;&quot; allow=&quot;autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</description>
-      <pubDate>Wed, 26 Feb 2025 01:00:00 GMT</pubDate>
-      <dc:creator>Sander Harrewijnen</dc:creator>
-      <guid>https://harre.dev/blog/cloud-native-chronicles-balanced-teams/</guid>
     </item>
   </channel>
 </rss>
