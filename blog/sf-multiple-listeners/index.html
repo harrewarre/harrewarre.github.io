@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2018-03-31 </div>
@@ -33,86 +36,93 @@ contains the service interface and classes used in transport. The interface is i
 going to take it one step further and put the service implementations in their own class instead of on the service entrypoint (keeps things nice and clean) and also enable dependency injection from that point forward.</p>
 <p>This new way lets us define as many service endpoints as we want without cluttering the service entrypoint, each with their own listener. Let's dive in!</p>
 <p>Before we can start creating endpoints, we need to set up an interface that forces any new service to expose a listener.</p>
-<p>public interface IServiceEndpoint
-{
-ServiceInstanceListener Init<T>(T service) where T : StatelessService;
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">IServiceEndpoint</span>
+<span class="token punctuation">{</span>
+    <span class="token return-type class-name">ServiceInstanceListener</span> <span class="token generic-method"><span class="token function">Init</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>T<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token class-name">T</span> service<span class="token punctuation">)</span> <span class="token keyword">where</span> <span class="token class-name">T</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">StatelessService</span></span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>We're working inside a <code>Stateless</code> service so that's what we'll enforce on the generic part of the interface. Implementors of this interface now must be able to give us back a listener that exposes the methods it will offer.</p>
 <p>Inside the <code>.Interfaces</code> project for the service contracts, we setup the actual service interface:</p>
-<p>public interface IAgeService : IService
-{
-Task<int> GetAverageAge();
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">IAgeService</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">IService</span></span>
+<span class="token punctuation">{</span>
+    <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">></span></span> <span class="token function">GetAverageAge</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>This interface defines the methods we want to expose.</p>
 <p>Now that we have this all set up, we can go ahead and create the service implementation inside the stateless service:</p>
-<p>public class AgeService : IServiceEndpoint, IAgeService
-{
-private readonly Random _randomAgeMaker;</p>
-<p>public AgeService()
-{
-...
-}</p>
-<p>public Task<int> GetAverageAge()
-{
-...
-}</p>
-<p>public ServiceInstanceListener Init<T>(T service) where T : StatelessService
-{
-return new ServiceInstanceListener(context =&gt;
-{
-return new FabricTransportServiceRemotingListener(context, this, new FabricTransportRemotingListenerSettings
-{
-EndpointResourceName = $&quot;{nameof(AgeService)}&quot;
-});
-}, $&quot;{nameof(AgeService)}&quot;);
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">AgeService</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">IServiceEndpoint</span><span class="token punctuation">,</span> <span class="token class-name">IAgeService</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">Random</span> _randomAgeMaker<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">AgeService</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token range operator">..</span><span class="token punctuation">.</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">></span></span> <span class="token function">GetAverageAge</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token range operator">..</span><span class="token punctuation">.</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token return-type class-name">ServiceInstanceListener</span> <span class="token generic-method"><span class="token function">Init</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>T<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token class-name">T</span> service<span class="token punctuation">)</span> <span class="token keyword">where</span> <span class="token class-name">T</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">StatelessService</span></span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">ServiceInstanceListener</span><span class="token punctuation">(</span>context <span class="token operator">=></span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">FabricTransportServiceRemotingListener</span><span class="token punctuation">(</span>context<span class="token punctuation">,</span> <span class="token keyword">this</span><span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">FabricTransportRemotingListenerSettings</span>
+            <span class="token punctuation">{</span>
+                EndpointResourceName <span class="token operator">=</span> <span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp"><span class="token keyword">nameof</span><span class="token punctuation">(</span>AgeService<span class="token punctuation">)</span></span><span class="token punctuation">}</span></span><span class="token string">"</span></span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp"><span class="token keyword">nameof</span><span class="token punctuation">(</span>AgeService<span class="token punctuation">)</span></span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>We apply two things here. First we implement the endpoint interface that forces us to make a listener for this service, the second is the interface that defines the services methods. Listeners require a unique name, so when
 we create the new <code>FabricTransportServiceRemotingListener</code> we give it a <code>FabricTransportRemotingListenerSettings</code> instance containing a name we can easily recognize in the form of the service name.</p>
 <p>This service is now ready to be made accessible to other services in our Fabric Application but we have a few more things to take care of. To keep it all nice and clean we want to use dependency injection for the composition of our services. In this
 demo I'm using SimpleInjector but any other framework should also work.</p>
 <p>The dependencies need to be registered in the root of the application, which in our case is <code>Program.cs</code>. At the very top of the <code>Main(...)</code> method, a container is created that will manage our dependecy graph for us:</p>
-<p>var assemblies = AppDomain.CurrentDomain.GetAssemblies();
-var container = new Container();</p>
-<p>container.RegisterCollection(typeof(IServiceEndpoint), assemblies);
-container.Register(typeof(IDiagnosticsTracer), typeof(DiagnosticsTracer));</p>
-<p>container.Verify();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> assemblies <span class="token operator">=</span> AppDomain<span class="token punctuation">.</span>CurrentDomain<span class="token punctuation">.</span><span class="token function">GetAssemblies</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">var</span></span> container <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Container</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+container<span class="token punctuation">.</span><span class="token function">RegisterCollection</span><span class="token punctuation">(</span><span class="token keyword">typeof</span><span class="token punctuation">(</span><span class="token type-expression class-name">IServiceEndpoint</span><span class="token punctuation">)</span><span class="token punctuation">,</span> assemblies<span class="token punctuation">)</span><span class="token punctuation">;</span>
+container<span class="token punctuation">.</span><span class="token function">Register</span><span class="token punctuation">(</span><span class="token keyword">typeof</span><span class="token punctuation">(</span><span class="token type-expression class-name">IDiagnosticsTracer</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token keyword">typeof</span><span class="token punctuation">(</span><span class="token type-expression class-name">DiagnosticsTracer</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+container<span class="token punctuation">.</span><span class="token function">Verify</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>I've included a very basic logging facility to demonstrate the injection in practice, you can replace it with any dependencies you might have for your services.</p>
 <p>The container is passed into the service itself through its constructor, where we'll ask for all the <code>IServiceEndpoints</code> it knows about. When the platform starts asking for listeners we point it to our list of services and call their <code>Init(...)</code> methods to grab the listeners.</p>
-<p>internal sealed class People : StatelessService
-{
-private readonly IEnumerable<IServiceEndpoint> _services;</p>
-<p>public People(StatelessServiceContext context, Container container)
-: base(context)
-{
-_services = container.GetAllInstances<IServiceEndpoint>();
-}</p>
-<p>protected override IEnumerable<ServiceInstanceListener> CreateServiceInstanceListeners()
-{
-return _services.Select(s =&gt; s.Init(this));
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">internal</span> <span class="token keyword">sealed</span> <span class="token keyword">class</span> <span class="token class-name">People</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">StatelessService</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">IEnumerable<span class="token punctuation">&lt;</span>IServiceEndpoint<span class="token punctuation">></span></span> _services<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">People</span><span class="token punctuation">(</span><span class="token class-name">StatelessServiceContext</span> context<span class="token punctuation">,</span> <span class="token class-name">Container</span> container<span class="token punctuation">)</span>
+        <span class="token punctuation">:</span> <span class="token keyword">base</span><span class="token punctuation">(</span>context<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _services <span class="token operator">=</span> container<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">GetAllInstances</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>IServiceEndpoint<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">protected</span> <span class="token keyword">override</span> <span class="token return-type class-name">IEnumerable<span class="token punctuation">&lt;</span>ServiceInstanceListener<span class="token punctuation">></span></span> <span class="token function">CreateServiceInstanceListeners</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> _services<span class="token punctuation">.</span><span class="token function">Select</span><span class="token punctuation">(</span>s <span class="token operator">=></span> s<span class="token punctuation">.</span><span class="token function">Init</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>Now that the container is in charge of dependecies at the very root of our application, we can start injecting things into services like we would in any constructor injection scenario.
 You can check out the other service in the demo project for a little preview where I use the <code>IDiagnosticsTracer</code> inside the NameService to report any activity.</p>
-<p><img src="sf-listeners.png" alt="Listeners"></p>
+<p><img src="sf-listeners.png" alt="Service Fabric Explorer showing one service instance with two endpoints: Age Service and Name Service"></p>
 <p>The service is now complete but we don't have a way to access it yet from the Api project. We can remote into the service using a <code>Proxy</code> that is created based on the service interface in the <code>Interfaces</code> project.
 It's almost the same as setting up a normal project with one notable exception, we have to pass in the name of the listener we want to talk to:</p>
-<p>_namesProxy = ServiceProxy.Create<INameService>(new Uri(&quot;fabric:/SF.Listeners/SF.Listeners.People&quot;), listenerName: &quot;NameService&quot;);
-_ageProxy = ServiceProxy.Create<IAgeService>(new Uri(&quot;fabric:/SF.Listeners/SF.Listeners.People&quot;), listenerName: &quot;AgeService&quot;);</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">_namesProxy <span class="token operator">=</span> ServiceProxy<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Create</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>INameService<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name">Uri</span><span class="token punctuation">(</span><span class="token string">"fabric:/SF.Listeners/SF.Listeners.People"</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token named-parameter punctuation">listenerName</span><span class="token punctuation">:</span> <span class="token string">"NameService"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+_ageProxy <span class="token operator">=</span> ServiceProxy<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Create</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>IAgeService<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name">Uri</span><span class="token punctuation">(</span><span class="token string">"fabric:/SF.Listeners/SF.Listeners.People"</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token named-parameter punctuation">listenerName</span><span class="token punctuation">:</span> <span class="token string">"AgeService"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>The proxy is then used like every other proxy you've ever created for remoting on Service Fabric:</p>
-<p>[HttpGet]
-[Route(&quot;all&quot;)]
-public async Task<IActionResult> AllNames()
-{
-try
-{
-return Ok(await _namesProxy.GetAllNames());
-}
-catch (Exception ex)
-{
-throw;
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpGet</span></span><span class="token punctuation">]</span>
+<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Route</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"all"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>IActionResult<span class="token punctuation">></span></span> <span class="token function">AllNames</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">try</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token function">Ok</span><span class="token punctuation">(</span><span class="token keyword">await</span> _namesProxy<span class="token punctuation">.</span><span class="token function">GetAllNames</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">Exception</span> ex<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">throw</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>Running a <code>GET</code> request against the HTTP endpoint above will remote into our <code>NameService</code> in the Stateless <code>People</code> service and retrieve all the names.</p>
 <p>The demo code be executed on your local cluster and is accessible through and HTTP API in the <code>.Api</code> project using something like Postman or curl (or any other HTTP client).</p>
 <p>You can find <a href="https://github.com/harrewarre/sf-listeners">the source for this demo on Github</a>.</p>
@@ -132,9 +142,9 @@ throw;
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

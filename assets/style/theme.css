@@ -1,6 +1,6 @@
 :root {
     --color-background: ghostwhite;
-    --color-accent: orangered;
+    --color-accent: #c73600;
     --color-text: #222;
     font-family: sans-serif;
 }
@@ -22,6 +22,27 @@ a {
 body {
     font-size: 1.25rem;
     line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+pre {
+    overflow-x: auto;
+}
+
+iframe {
+    max-width: 100%;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999rem;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    padding: .5rem 1rem;
+    background-color: var(--color-background);
 }
 
 img,
@@ -31,9 +52,16 @@ video {
     display: block;
 }
 
-main {
+body > header,
+body > nav,
+body > main,
+body > footer {
     max-width: min(70ch, 100% - 3rem);
     margin-inline: auto;
+}
+
+main:focus {
+    outline: none;
 }
 
 article {
@@ -42,7 +70,7 @@ article {
 
 .tags {
     font-size: .75rem;
-    opacity: .5;
+    opacity: .7;
 }
 
 header {
@@ -61,7 +89,13 @@ header > img {
     margin-right: 1rem;
 }
 
-header h1 a {
+.site-name {
+    font-size: 2em;
+    font-weight: bold;
+    margin-block: .67em;
+}
+
+.site-name a {
     text-decoration: none;
 }
 
@@ -79,11 +113,12 @@ nav {
     font-style: italic;
 }
 
-.home-article {
-    margin: 0;
+.home-articles {
+    list-style: none;
+    padding: 0;
 }
 
-.home-article>span {
+.home-articles span {
     margin-right: 1rem;
 }
 

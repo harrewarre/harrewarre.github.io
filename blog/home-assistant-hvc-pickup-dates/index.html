@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2023-08-06 </div>
@@ -30,7 +33,7 @@
 <p>Maybe something you can use, maybe not, but if you are in an intersection of people who use Home Assistant and live in the Netherlands and in a region where HVC operates, this might be useful.</p>
 <p>The integrations below will let you display a day counter until the next trash pickup takes place. This sensor data can also be used in other automations such as notifications or reminders.</p>
 <p>The payload we want to load into Home Assistant looks like this:</p>
-<p>[{&quot;afvalstroom_id&quot;:5,&quot;ophaaldatum&quot;:&quot;2023-08-08&quot;},{&quot;afvalstroom_id&quot;:3,&quot;ophaaldatum&quot;:&quot;2023-08-10&quot;},{&quot;afvalstroom_id&quot;:6,&quot;ophaaldatum&quot;:&quot;2023-08-31&quot;}]</p>
+<pre tabindex="0" class="language-json"><code class="language-json"><span class="token punctuation">[</span><span class="token punctuation">{</span><span class="token property">"afvalstroom_id"</span><span class="token operator">:</span><span class="token number">5</span><span class="token punctuation">,</span><span class="token property">"ophaaldatum"</span><span class="token operator">:</span><span class="token string">"2023-08-08"</span><span class="token punctuation">}</span><span class="token punctuation">,</span><span class="token punctuation">{</span><span class="token property">"afvalstroom_id"</span><span class="token operator">:</span><span class="token number">3</span><span class="token punctuation">,</span><span class="token property">"ophaaldatum"</span><span class="token operator">:</span><span class="token string">"2023-08-10"</span><span class="token punctuation">}</span><span class="token punctuation">,</span><span class="token punctuation">{</span><span class="token property">"afvalstroom_id"</span><span class="token operator">:</span><span class="token number">6</span><span class="token punctuation">,</span><span class="token property">"ophaaldatum"</span><span class="token operator">:</span><span class="token string">"2023-08-31"</span><span class="token punctuation">}</span><span class="token punctuation">]</span></code></pre>
 <p>Each element contains an ID and a date. The ID is the type of waste and the date is the next pickup date for that type of waste. We want to extract the date for each type of waste and then calculate the number of days until that date.</p>
 <p>The <code>afvalstroom_id</code> determines which waste stream we are looking at. We don't want to depend on the order in which the streams are listed so we need to check for each ID and get the correct date for each type of waste. The IDs are as follows:</p>
 <ul>
@@ -40,7 +43,7 @@
 </ul>
 <h2>Rest integration</h2>
 <p>First, we need a <code>rest</code> integration that fetches the JSON that contains the dates we need, checks the ID and then extracts the date for each type of waste. This is the configuration I use:</p>
-<pre class="language-yaml"><code class="language-yaml">  <span class="token key atrule">rest</span><span class="token punctuation">:</span>
+<pre tabindex="0" class="language-yaml"><code class="language-yaml">  <span class="token key atrule">rest</span><span class="token punctuation">:</span>
     <span class="token key atrule">resource</span><span class="token punctuation">:</span> <span class="token string">"https://inzamelkalender.hvcgroep.nl/rest/adressen/0479200000035232/ophaaldata"</span>
     <span class="token key atrule">scan_interval</span><span class="token punctuation">:</span> <span class="token number">7200</span>
     <span class="token key atrule">sensor</span><span class="token punctuation">:</span>
@@ -65,7 +68,7 @@
 <h2>Template sensors</h2>
 <p>The above sensors expose the date of the next pickup for the three waste streams we have here in a single API call, so no unnecessary calls are made to the API.
 To get day counters we can create some template sensors that work with the dates we gathered from the API:</p>
-<pre class="language-yaml"><code class="language-yaml"><span class="token key atrule">days_until_waste_plastic_pickup</span><span class="token punctuation">:</span>
+<pre tabindex="0" class="language-yaml"><code class="language-yaml"><span class="token key atrule">days_until_waste_plastic_pickup</span><span class="token punctuation">:</span>
   <span class="token key atrule">unique_id</span><span class="token punctuation">:</span> <span class="token string">"days_until_waste_plastic_pickup"</span>
   <span class="token key atrule">friendly_name</span><span class="token punctuation">:</span> <span class="token string">"Days until waste plastic pickup"</span>
   <span class="token key atrule">value_template</span><span class="token punctuation">:</span> <span class="token punctuation">></span><span class="token scalar string">
@@ -94,9 +97,9 @@ To get day counters we can create some template sensors that work with the dates
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

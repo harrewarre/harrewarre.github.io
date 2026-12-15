@@ -9,26 +9,29 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2023-10-16 </div>
     <h1>Polestar 2 battery state API</h1>
 <p><strong>Update in 2024</strong>:</p>
-<p>It appears that Polestar is working on a proper API and folks have been figuring out how to get to the data used by the mobile app. See <a href="https://github.com/loebse/polestar_api/tree/main">here</a> for an example of a custom Home Assistant integration that surfaces quite a bit more than just the state of charge. This code will still work even with the existence of a polestar API but be aware that an official API might at some point appear.</p>
+<p>It appears that Polestar is working on a proper API and folks have been figuring out how to get to the data used by the mobile app. See <a href="https://github.com/loebse/polestar_api/tree/main">polestar_api</a> for an example of a custom Home Assistant integration that surfaces quite a bit more than just the state of charge. This code will still work even with the existence of a polestar API but be aware that an official API might at some point appear.</p>
 <p>Polestar (the car manufaturer) offers an app to control (a very limited) set of features of their cars remoteley (locks, and climate) and can display the state of the battery in % remaining. It's nice to have but the app isn't all that great and sometimes takes very long to show up-to-date information.</p>
 <!-- more -->
 <p>Tibber (the electricity provider) recently started offering an integration on their platform that can read the battery state of the Polestar 2. Very handy of course, this particular app can show me state of charge and also how much electricity my car has used in the this month.</p>
@@ -41,7 +44,7 @@
 <h2>Getting the battery state</h2>
 <p>The very first thing you need to do is configure the Polestar &quot;Power-up&quot; in the Tibber app. It can be done right in the app and requires you sign into your Polestar account to configure it. Once that is done, we can start calling the Tibber API to get the battery state.</p>
 <p>After you sign into the <a href="https://app.tibber.com/">app API</a>, you can run this query (still works at the time of writing - The ID fields in the query will depend on your account and car so you'll have to play around a bit with the API explorer to obtain them):</p>
-<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+<pre tabindex="0" class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   me <span class="token punctuation">{</span>
     home(id<span class="token operator">:</span><span class="token string">"[your-home-id]"</span>) <span class="token punctuation">{</span>
       electricVehicle(id<span class="token operator">:</span><span class="token string">"[your-vehicle-id]"</span>) <span class="token punctuation">{</span>
@@ -56,7 +59,7 @@
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <p>You can use the API explorer to figure out your home and vehicle ID. If everything went according to plan you should get a response like this:</p>
-<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+<pre tabindex="0" class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"data"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"me"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
       <span class="token property">"home"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
@@ -84,7 +87,7 @@
 </ul>
 <p>Create a new <code>dotnet core webapi</code> app and paste the following stuff in the right places.</p>
 <p><strong><code>Program.cs</code></strong></p>
-<pre class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> builder <span class="token operator">=</span> WebApplication<span class="token punctuation">.</span><span class="token function">CreateBuilder</span><span class="token punctuation">(</span>args<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> builder <span class="token operator">=</span> WebApplication<span class="token punctuation">.</span><span class="token function">CreateBuilder</span><span class="token punctuation">(</span>args<span class="token punctuation">)</span><span class="token punctuation">;</span>
 builder<span class="token punctuation">.</span>Configuration<span class="token punctuation">.</span><span class="token function">AddEnvironmentVariables</span><span class="token punctuation">(</span><span class="token named-parameter punctuation">prefix</span><span class="token punctuation">:</span> <span class="token string">"TIBBER_"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 builder<span class="token punctuation">.</span>Services<span class="token punctuation">.</span><span class="token function">AddHttpClient</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 builder<span class="token punctuation">.</span>Services<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">AddSingleton</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>IStateOfChargeApi<span class="token punctuation">,</span> TibberStateOfChargeApi<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
@@ -98,7 +101,7 @@ app<span class="token punctuation">.</span><span class="token function">MapGet</
 
 app<span class="token punctuation">.</span><span class="token function">Run</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p><strong><code>TibberApi.cs</code></strong></p>
-<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Text<span class="token punctuation">.</span>Json<span class="token punctuation">.</span>Nodes</span><span class="token punctuation">;</span>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Text<span class="token punctuation">.</span>Json<span class="token punctuation">.</span>Nodes</span><span class="token punctuation">;</span>
 <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Text<span class="token punctuation">.</span>Json<span class="token punctuation">.</span>Serialization</span><span class="token punctuation">;</span>
 
 <span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">IStateOfChargeApi</span>
@@ -176,7 +179,7 @@ app<span class="token punctuation">.</span><span class="token function">Run</spa
     <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Token <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">string</span><span class="token punctuation">.</span>Empty<span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
 <p>After building and running the app, browse to the <code>/soc</code> endpoint and you should see something like this:</p>
-<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+<pre tabindex="0" class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"percent"</span><span class="token operator">:</span> <span class="token number">85</span><span class="token punctuation">,</span>
   <span class="token property">"isCharging"</span><span class="token operator">:</span> <span class="token boolean">false</span>
 <span class="token punctuation">}</span></code></pre>
@@ -195,9 +198,9 @@ app<span class="token punctuation">.</span><span class="token function">Run</spa
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2015-10-09 </div>
@@ -30,7 +33,7 @@
 <p>Spotify recently updated the desktop app again and it is once again possible to read current track info directly from it. Here is how you to read it using a little C# code.</p>
 <p>A tiny little disclaimer, Spotify can break this code by updating their desktop app. It'll work now, but if they remove the track info from the title again, things won't work anymore.</p>
 <p>So the current track is hidden somewhere, let's find out where it is.</p>
-<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">class</span> <span class="token class-name">Program</span>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">class</span> <span class="token class-name">Program</span>
 <span class="token punctuation">{</span>
 	<span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Main</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> args<span class="token punctuation">)</span>
 	<span class="token punctuation">{</span>
@@ -45,11 +48,11 @@
 	<span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <p>As you can see, the track title is in the window name of a Spotify process:</p>
-<p><img src="demo1.PNG" alt="Spotify track info in the process"></p>
+<p><img src="demo1.PNG" alt="Console window printing the artist and title of the track that Spotify is playing behind it"></p>
 <p>While a bit limited (no track times or anything) it's at least something to work with. Older versions of Spotify showed the title as well until it got removed at some point but it has returned once again. Now that we know where it is we need to make it usable somehow.</p>
 <p>We want the track info to be up to date so we have to keep reading it over and over again. A timer will let us do exactly that.</p>
 <p>A timer lets us poll for the track info every x milliseconds by whatever way we want but we still need to read the track info in simple way. A scraper will do the trick, we find the Spotify process that has a title on its window and read it if we find something.</p>
-<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System</span><span class="token punctuation">;</span>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System</span><span class="token punctuation">;</span>
 <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Diagnostics</span><span class="token punctuation">;</span>
 <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Linq</span><span class="token punctuation">;</span>
 
@@ -77,7 +80,7 @@
 <span class="token punctuation">}</span></code></pre>
 <p>We look for a process named <code>Spotify</code> that as some text set as its <code>MainWindowTitle</code>, if we find it, then Spotify is running. When it comes up <code>null</code>, Spotify is not running. If the title is set to <code>&quot;Spotify&quot;</code> there is no track playing. If we don't return before we reach the last <code>return</code> statement, we have found the currently playing track.</p>
 <p>Here is the final console app code for a quick demo:</p>
-<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System</span><span class="token punctuation">;</span>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System</span><span class="token punctuation">;</span>
 <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Timers</span><span class="token punctuation">;</span>
 
 <span class="token keyword">namespace</span> <span class="token namespace">Harrewarre<span class="token punctuation">.</span>Spotify<span class="token punctuation">.</span>Demo</span>
@@ -103,9 +106,9 @@
 <span class="token punctuation">}</span></code></pre>
 <p>We create a new timer that is set to raise an event every 1000 milliseconds (or 1 second). An instance of our <code>Scraper</code> is created to read the track info for us. The <code>TimerElapsed</code> event we created for our timer is wired up so that the code can do something every second. When the timer elapses, we read the track info using the scraper and write it to the console.</p>
 <p>Finally we start the timer and leave the console open by waiting for the enter key using the <code>Console.ReadLine</code> method. Here is what you might see if you run the code, start Spotify and let it play a track:</p>
-<p><img src="demo2.PNG" alt="Result"></p>
+<p><img src="demo2.PNG" alt="Console output going from &quot;Spotify is not running!&quot; to &quot;No track is playing&quot; to the artist and title of the current track"></p>
 <p>This code lets you access the current track title and do whatever you want with it. Write it to a file, post it to some server somewhere or, like I do, display it on the front of your PC:</p>
-<p><img src="WP_20151019_22_48_06_Pro.jpg" alt="LCD"> <sub><em>Sorry about the blurry pic, the LCD's refresh rate and odd viewing angles makes it hard to capture</em></sub></p>
+<p><img src="WP_20151019_22_48_06_Pro.jpg" alt="A green LCD showing &quot;Now playing...&quot; with the artist, part of the title and the time"> <sub><em>Sorry about the blurry pic, the LCD's refresh rate and odd viewing angles makes it hard to capture</em></sub></p>
 <p>Have fun!</p>
 
     <div class="tags">
@@ -117,9 +120,9 @@
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

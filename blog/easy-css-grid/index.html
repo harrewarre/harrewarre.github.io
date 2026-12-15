@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2018-05-11 </div>
@@ -32,64 +35,68 @@
 <p>Every line on the form is treated as a row in the grid, easy. These rows are divided up into columns, which can have variable widths and have to be elastic.</p>
 <h2>Rows</h2>
 <p>This element will contain our columns and is very straight forward.</p>
-<p>.row {
-display: flex;
-}</p>
+<pre tabindex="0" class="language-css"><code class="language-css"><span class="token selector">.row</span> <span class="token punctuation">{</span>
+    <span class="token property">display</span><span class="token punctuation">:</span> flex<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>That's all we need for rows.</p>
 <h2>Columns</h2>
 <p>These are a tiny bit more involved, but not much. Since the element that contains these uses <code>flex</code>, we can flex these elements as well!</p>
-<p>.row .col {
-flex: 1;
-}</p>
+<pre tabindex="0" class="language-css"><code class="language-css"><span class="token selector">.row .col</span> <span class="token punctuation">{</span>
+    <span class="token property">flex</span><span class="token punctuation">:</span> 1<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>This requires a bit of explaining. The <code>1</code> in <code>flex: 1;</code> is called the flex factor. It tells the box model how much space an element will receive within its parent. Setting the flex factor on an element to <code>2</code> will cause that element to take twice as much space as an element that has a flex factor of <code>1</code>.</p>
 <p>It's the same as setting <code>flex: 1 1 0;</code> which sets the grow and shrink factors to <code>1</code> and the basis to <code>0</code>. If you want to read more on what those values mean and do, <a href="https://www.w3.org/TR/css-flexbox-1/#flex-common">here's the official spec</a>. It's quite expansive but also a bit beyond the scope of this post :-)</p>
 <h2>The grid</h2>
 <p>So at this point we have the most basic setup we can get, we can create rows and slice them up into evenly spaced columns.</p>
-<p><img src="simple-columns.png" alt="Simple columns"></p>
+<p><img src="simple-columns.png" alt="Three rows with four, two and three columns, the columns in each row are equally wide"></p>
 <p>This gets us quite a long way already, but I also need columns that are constrained in some way. For this example, I'll add columns that always take 1/4th of the available space.</p>
-<p>.row .col-1-4 {
-flex: 1 1 25%;
-max-width: 25%;
-}</p>
+<pre tabindex="0" class="language-css"><code class="language-css"><span class="token selector">.row .col-1-4</span> <span class="token punctuation">{</span>
+    <span class="token property">flex</span><span class="token punctuation">:</span> 1 1 25%<span class="token punctuation">;</span>
+    <span class="token property">max-width</span><span class="token punctuation">:</span> 25%<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>Time for a little bit of an explanation. Instead of just <code>flex: 1;</code> we are now setting all the flex properties in one go. We still allow growing and shrinking but we also define a basis (in this case 25%) from which the element will start resizing. To make sure the element never goes beyond the width we want it to be, we set a <code>max-width</code> to keep it from growing past a certain point (also 25% in the example).</p>
 <p>With this column definition we can create columns that are still flexible but never grow beyond a certain size.</p>
-<p><img src="fixed-width-columns.png" alt="Fixed width columns"></p>
+<p><img src="fixed-width-columns.png" alt="Three rows with a column that is a quarter wide and a regular column that fills the rest"></p>
 <p>With this example in hand, we can now create all sorts of layouts any way we like.</p>
-<p><img src="mixed-columns.png" alt="Mixing it up"></p>
+<p><img src="mixed-columns.png" alt="Three rows with the quarter wide columns on the left, on the right and on both sides of a regular column"></p>
 <p>Creating new sizes is very easy, just add more rules for any size you want.</p>
-<p>.row .col-1-2 {
-flex: 1 1 50%;
-max-width: 50%;
-}</p>
+<pre tabindex="0" class="language-css"><code class="language-css"><span class="token selector">.row .col-1-2</span> <span class="token punctuation">{</span>
+    <span class="token property">flex</span><span class="token punctuation">:</span> 1 1 50%<span class="token punctuation">;</span>
+    <span class="token property">max-width</span><span class="token punctuation">:</span> 50%<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>The CSS above will create a column that will take up half the space of a row. Any width, even fixed width is possible, just replace the percentage with a value in <code>px</code>.</p>
 <p>The flex layout can help you build amazing things, even when it all seems so simple.</p>
 <h2>Full source for this post</h2>
 <p>I could have put everything into a github repo, but this is short enough to include right here:</p>
 <h3>CSS</h3>
-<p>.row {
-display: flex;
-}</p>
-<p>.row .col {
-flex: 1;
-}</p>
-<p>.row .col-1-4 {
-flex: 1 1 25%;
-max-width: 25%;
-}</p>
+<pre tabindex="0" class="language-css"><code class="language-css"><span class="token selector">.row</span> <span class="token punctuation">{</span>
+    <span class="token property">display</span><span class="token punctuation">:</span> flex<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.row .col</span> <span class="token punctuation">{</span>
+    <span class="token property">flex</span><span class="token punctuation">:</span> 1<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.row .col-1-4</span> <span class="token punctuation">{</span>
+    <span class="token property">flex</span><span class="token punctuation">:</span> 1 1 25%<span class="token punctuation">;</span>
+    <span class="token property">max-width</span><span class="token punctuation">:</span> 25%<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <h3>Demo HTML</h3>
-<p><div class="row">
-<div class="col col-1-4">Col 1/4</div>
-<div class="col">Col</div>
-</div></p>
-<p><div class="row">
-<div class="col">Col</div>
-<div class="col col-1-4">Col 1/4</div>
-</div></p>
-<p><div class="row">
-<div class="col col-1-4">Col 1/4</div>
-<div class="col">Col</div>
-<div class="col col-1-4">Col 1/4</div>
-</div>---</p>
+<pre tabindex="0" class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>row<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col col-1-4<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Col 1/4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Col<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>row<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Col<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col col-1-4<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Col 1/4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>row<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col col-1-4<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Col 1/4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Col<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col col-1-4<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Col 1/4<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>---</code></pre>
 
     <div class="tags">
         
@@ -102,9 +109,9 @@ max-width: 25%;
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

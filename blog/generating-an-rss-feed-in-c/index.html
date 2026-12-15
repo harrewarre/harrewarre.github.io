@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2015-04-26 </div>
@@ -38,34 +41,39 @@
 <p>By overriding the WriteFile method, we take control of writing to the response stream. To make my code independent of site location I first resolve the domain from the request URL. Next we convert the items we want in the feed to SyndicationItems. A quick LINQ select statement makes short work of the conversion.</p>
 <p>To create a feed, we need to put the SyndicationItems in a SyndicationFeed. Set the title and description of the feed and you are ready to write to the response stream. Create a new XmlWriter object and point it into the outputstream of the response we are going to send to the client. All that is left then is to put the writer to work using the WriteTo method on the SyndicationFeed's Rss20Formatter.</p>
 <p>Pretty easy right? :-) Copy-Pasta ready code below! Enjoy.</p>
-<p>public class RssResult : FileResult
-{
-private readonly IEnumerable<BlogPost> FeedItems;
-private readonly Uri Url;</p>
-<p>public RssResult(IEnumerable<BlogPost> items)
-: base(&quot;application/rss+xml&quot;)
-{
-this.FeedItems = items;
-this.Url = HttpContext.Current.Request.Url;
-}</p>
-<p>protected override void WriteFile(HttpResponseBase response)
-{
-var sourceUrl = this.Url.GetLeftPart(UriPartial.Authority);</p>
-<p>var feedItems = this.FeedItems.Select(p =&gt; new SyndicationItem(p.Title, p.Body, new Uri(string.Format(&quot;{0}/post/{1}&quot;, sourceUrl, p.Slug)))
-{
-PublishDate = new DateTimeOffset(p.CreateDate)
-});</p>
-<p>var feed = new SyndicationFeed(feedItems)
-{
-Title = new TextSyndicationContent(&quot;Harrewijnen.net&quot;, TextSyndicationContentKind.Html),
-Description = new TextSyndicationContent(&quot;From the mind of a coder/gamer&quot;)
-};</p>
-<p>using (XmlWriter writer = XmlWriter.Create(response.OutputStream))
-{
-feed.GetRss20Formatter().WriteTo(writer);
-}
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">RssResult</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">FileResult</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">IEnumerable<span class="token punctuation">&lt;</span>BlogPost<span class="token punctuation">></span></span> FeedItems<span class="token punctuation">;</span>
+    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">Uri</span> Url<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">RssResult</span><span class="token punctuation">(</span><span class="token class-name">IEnumerable<span class="token punctuation">&lt;</span>BlogPost<span class="token punctuation">></span></span> items<span class="token punctuation">)</span>
+        <span class="token punctuation">:</span> <span class="token keyword">base</span><span class="token punctuation">(</span><span class="token string">"application/rss+xml"</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>FeedItems <span class="token operator">=</span> items<span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>Url <span class="token operator">=</span> HttpContext<span class="token punctuation">.</span>Current<span class="token punctuation">.</span>Request<span class="token punctuation">.</span>Url<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">protected</span> <span class="token keyword">override</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">WriteFile</span><span class="token punctuation">(</span><span class="token class-name">HttpResponseBase</span> response<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> sourceUrl <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>Url<span class="token punctuation">.</span><span class="token function">GetLeftPart</span><span class="token punctuation">(</span>UriPartial<span class="token punctuation">.</span>Authority<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token class-name"><span class="token keyword">var</span></span> feedItems <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>FeedItems<span class="token punctuation">.</span><span class="token function">Select</span><span class="token punctuation">(</span>p <span class="token operator">=></span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SyndicationItem</span><span class="token punctuation">(</span>p<span class="token punctuation">.</span>Title<span class="token punctuation">,</span> p<span class="token punctuation">.</span>Body<span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Uri</span><span class="token punctuation">(</span><span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">Format</span><span class="token punctuation">(</span><span class="token string">"{0}/post/{1}"</span><span class="token punctuation">,</span> sourceUrl<span class="token punctuation">,</span> p<span class="token punctuation">.</span>Slug<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            PublishDate <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">DateTimeOffset</span><span class="token punctuation">(</span>p<span class="token punctuation">.</span>CreateDate<span class="token punctuation">)</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token class-name"><span class="token keyword">var</span></span> feed <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SyndicationFeed</span><span class="token punctuation">(</span>feedItems<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            Title <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">TextSyndicationContent</span><span class="token punctuation">(</span><span class="token string">"Harrewijnen.net"</span><span class="token punctuation">,</span> TextSyndicationContentKind<span class="token punctuation">.</span>Html<span class="token punctuation">)</span><span class="token punctuation">,</span>
+            Description <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">TextSyndicationContent</span><span class="token punctuation">(</span><span class="token string">"From the mind of a coder/gamer"</span><span class="token punctuation">)</span>
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">using</span> <span class="token punctuation">(</span><span class="token class-name">XmlWriter</span> writer <span class="token operator">=</span> XmlWriter<span class="token punctuation">.</span><span class="token function">Create</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>OutputStream<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+           feed<span class="token punctuation">.</span><span class="token function">GetRss20Formatter</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">WriteTo</span><span class="token punctuation">(</span>writer<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 
     <div class="tags">
         
@@ -82,9 +90,9 @@ feed.GetRss20Formatter().WriteTo(writer);
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

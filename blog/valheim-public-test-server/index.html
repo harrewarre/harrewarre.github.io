@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2022-11-23 </div>
@@ -31,23 +34,23 @@
 <p>The testing appears to be done and is now part of the regular version of the game. This is still a handy guide for any future betas though.</p>
 <p>Here's a cool update for <a href="/blog/valheim-linux-server/">your Valheim linux server</a> if you're up from some beta testing.</p>
 <!-- more -->
-<p>The Valheim devs announced the Mistlands update and we can all get in on the action early through a beta branch on Steam (and GamePass). You can find out more about the update <a href="https://valheim.com/news/mistlands-public-test/">here</a> and there's a nice trailer <a href="https://youtu.be/cZOuBjvETR8">here</a>.</p>
+<p>The Valheim devs announced the Mistlands update and we can all get in on the action early through a beta branch on Steam (and GamePass). You can find out more in <a href="https://valheim.com/news/mistlands-public-test/">the Mistlands announcement</a> and there's <a href="https://youtu.be/cZOuBjvETR8">a nice trailer</a>.</p>
 <p>To update your game to the <code>public-test</code> version you have to opt into the beta version by going to the game's properties in Steam, selecting Betas and then entering <code>yesimadebackups</code> to unlock the public-test version. Once you've unlocked it you can update to this beta version of the game.</p>
 <p>As with any beta or public-test stuff, there's going to be bugs and you can lose your world and/or your character. The game also warns about this. With that out of the way, let's update the server.</p>
 <p>Before doing anything, make sure you stop your game server.</p>
-<p>sudo systemctl stop valheim</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token function">sudo</span> systemctl stop valheim</code></pre>
 <p>Once stopped we need to make a backup of the world, just in case anything goes bad. The world files are stored at <code>~/.config/unity3d/Irongate/Valheim/worlds_local/</code> so we just copy everything in there to a different folder.</p>
-<p>cp ~/.config/unity3d/IronGate/Valheim/worlds_local/<em>.</em> ~/valheim-backup/</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token function">cp</span> ~/.config/unity3d/IronGate/Valheim/worlds_local/*.* ~/valheim-backup/</code></pre>
 <p>Next up, updating the game. Let's have a quick look at the command we used to installed the stable version before we do anything.</p>
-<p>steamcmd +login anonymous +force_install_dir /home/harre/.steam/steamapps/common/valheim +app_update 896660 validate +exit</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell">steamcmd +login anonymous +force_install_dir /home/harre/.steam/steamapps/common/valheim +app_update <span class="token number">896660</span> validate +exit</code></pre>
 <p>To get into the public-test version we need to specify which branch we want to download and also specify the beta password. Having a quick look in the <a href="https://developer.valvesoftware.com/wiki/SteamCMD">docs</a> and searching for the word <code>branch</code> gives us the things we need to supply to the <code>app_update</code> command.</p>
-<p>-beta <branch name> -betapassword <password></p>
+<pre tabindex="0" class="language-plaintext"><code class="language-plaintext">-beta &lt;branch name> -betapassword &lt;password></code></pre>
 <p>Which for Valheim <code>public-test</code> becomes</p>
-<p>-beta public-test -betapassword yesimadebackups</p>
+<pre tabindex="0" class="language-plaintext"><code class="language-plaintext">-beta public-test -betapassword yesimadebackups</code></pre>
 <p>Then added to the existing command we already have:</p>
-<p>steamcmd +login anonymous +force_install_dir /home/harre/.steam/steamapps/common/valheim +app_update 896660 -beta public-test -betapassword yesimadebackups validate +exit</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell">steamcmd +login anonymous +force_install_dir /home/harre/.steam/steamapps/common/valheim +app_update <span class="token number">896660</span> <span class="token parameter variable">-beta</span> public-test <span class="token parameter variable">-betapassword</span> yesimadebackups validate +exit</code></pre>
 <p>Run the command and wait for the game to download and install. Once completed you can start the server back up. Everthing we configured during the setup <a href="/blog/valheim-linux-server/">in this post</a> should still work.</p>
-<p>sudo systemctl start valheim</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token function">sudo</span> systemctl start valheim</code></pre>
 <p>Now you're all set up to connect the game to your server and start exploring those Mistlands. Have fun out there!</p>
 
     <div class="tags">
@@ -63,9 +66,9 @@
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

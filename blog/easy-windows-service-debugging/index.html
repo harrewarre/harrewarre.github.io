@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2015-04-26 </div>
@@ -30,81 +33,85 @@
 <p>Long-running processes in a web application running on IIS is a bad idea. The reason for that is that IIS might unload the AppPool that is running your process due to inactivity. Inactivity? Yep, if IIS does not recieve a requests for a while, it will shut the site down to conserve system resources. (This is all configurable ofcourse, but I've
 seen it happen)</p>
 <p>To allow for long-running stuff, a Windows Service might be a right fit. Here is what the default startup code for a Windows service looks like:</p>
-<p>static class Program
-{
-/// <summary>
-/// The main entry point for the application.
-/// </summary>
-static void Main()
-{
-ServiceBase[] ServicesToRun;
-ServicesToRun = new ServiceBase[]
-{
-new Service1()
-};
-ServiceBase.Run(ServicesToRun);
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">static</span> <span class="token keyword">class</span> <span class="token class-name">Program</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/// &lt;summary></span>
+    <span class="token comment">/// The main entry point for the application.</span>
+    <span class="token comment">/// &lt;/summary></span>
+    <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name">ServiceBase<span class="token punctuation">[</span><span class="token punctuation">]</span></span> ServicesToRun<span class="token punctuation">;</span>
+        ServicesToRun <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">ServiceBase<span class="token punctuation">[</span><span class="token punctuation">]</span></span> 
+        <span class="token punctuation">{</span> 
+            <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Service1</span><span class="token punctuation">(</span><span class="token punctuation">)</span> 
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+        ServiceBase<span class="token punctuation">.</span><span class="token function">Run</span><span class="token punctuation">(</span>ServicesToRun<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>If you run this as your start-up project in Visual Studio, it fails to launch with the following message:</p>
 <blockquote>
 <p>Cannot start service from the command line or a debugger. A Windows Service must first be installed (using installutil.exe) and then started with the ServerExplorer, Windows Services Administrative tool or the NET START command.</p>
 </blockquote>
 <p>You can't start a service by just running it. Not as a real service at least. Here is a neat trick you can implement to make this run inside the debugger.</p>
 <p>First thing is this method that we need:</p>
-<p>public void StartDebug()
-{
-Debugger.Launch();
-OnStart(new string[] { });
-Thread.Sleep(Timeout.Infinite);
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">StartDebug</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Debugger<span class="token punctuation">.</span><span class="token function">Launch</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">OnStart</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> <span class="token punctuation">{</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    Thread<span class="token punctuation">.</span><span class="token function">Sleep</span><span class="token punctuation">(</span>Timeout<span class="token punctuation">.</span>Infinite<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>It instructs the debugger to attach, calls the OnStart method and then blocks the current thread (more about this in second). So where do we put this code?</p>
 <p>When you created your service, a file (in this example) was added called Service1, when you select the file in the Solution Explorer and hit F7 you can access the code that runs the service. Add the method seen above to Service1 class and you end up with this:</p>
-<p>public partial class Service1 : ServiceBase
-{
-public Service1()
-{
-InitializeComponent();
-}</p>
-<p>protected override void OnStart(string[] args)
-{
-}</p>
-<p>protected override void OnStop()
-{
-}</p>
-<p>public void StartDebug()
-{
-Debugger.Launch();
-OnStart(new string[] { });
-Thread.Sleep(Timeout.Infinite);
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">partial</span> <span class="token keyword">class</span> <span class="token class-name">Service1</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">ServiceBase</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token function">Service1</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token function">InitializeComponent</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">protected</span> <span class="token keyword">override</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">OnStart</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> args<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">protected</span> <span class="token keyword">override</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">OnStop</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">StartDebug</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        Debugger<span class="token punctuation">.</span><span class="token function">Launch</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">OnStart</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> <span class="token punctuation">{</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        Thread<span class="token punctuation">.</span><span class="token function">Sleep</span><span class="token punctuation">(</span>Timeout<span class="token punctuation">.</span>Infinite<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>Don't forget these using statements:</p>
-<p>using System.Diagnostics;
-using System.Threading;</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Diagnostics</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Threading</span><span class="token punctuation">;</span></code></pre>
 <p>When all that is in place, we can modify the start-up code to call this method instead of running the default Run method.</p>
-<p>static class Program
-{
-/// <summary>
-/// The main entry point for the application.
-/// </summary>
-static void Main()
-{
-var service = new Service1();</p>
-<p>#if DEBUG
-service.StartDebug();
-#else
-ServiceBase.Run(service);
-#endif
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">static</span> <span class="token keyword">class</span> <span class="token class-name">Program</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/// &lt;summary></span>
+    <span class="token comment">/// The main entry point for the application.</span>
+    <span class="token comment">/// &lt;/summary></span>
+    <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> service <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Service1</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token preprocessor property">#<span class="token directive keyword">if</span> </span><span class="token return-type class-name">DEBUG</span>
+        service<span class="token punctuation">.</span><span class="token function">StartDebug</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token preprocessor property">#<span class="token directive keyword">else</span></span>
+        ServiceBase<span class="token punctuation">.</span><span class="token function">Run</span><span class="token punctuation">(</span>service<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token preprocessor property">#<span class="token directive keyword">endif</span></span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>This new code runs our new StartDebug() method when Visual Studio is set to the <strong>Debug</strong> Solution Configuration (which is available by default). If any other configuration is selected, the normal ServiceBase.Run(...) method is used instead. So what does all this accomplish?</p>
 <p>Our StartDebug() method does the following things:</p>
-<p>Debugger.Launch();</p>
-<p>Attaches a debugger to the process (see <a href="https://msdn.microsoft.com/en-s/library/system.diagnostics.debugger.launch(v=vs.110).aspx">here</a> for some more info),
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">Debugger<span class="token punctuation">.</span><span class="token function">Launch</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>Attaches a debugger to the process (see <a href="https://msdn.microsoft.com/en-s/library/system.diagnostics.debugger.launch(v=vs.110).aspx">the Debugger.Launch docs</a> for some more info),
 <em>the process</em> in this case, is our Windows Service code launching.</p>
-<p>OnStart(new string[] { });</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token function">OnStart</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> <span class="token punctuation">{</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>We call the OnStart(...) method the same way the actual Windows service would be started.</p>
-<p>Thread.Sleep(Timeout.Infinite);</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">Thread<span class="token punctuation">.</span><span class="token function">Sleep</span><span class="token punctuation">(</span>Timeout<span class="token punctuation">.</span>Infinite<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>By blocking the thread that starts the service code, the debugger will only detach when we stop our process (by hitting <strong>stop</strong> in Visual Studio).</p>
 <p>If we don't block the thread, the program immediately exits and we won't be able to debug. This all assumes that you run all your heavy work on a new thread inside the service. Locking the start-up thread like this in a real service will cause it to never start (thats what the #if DEBUG is for). The Service Control manager in Windows waits for the OnStart(...) method to complete. Never completing it will cause a time-out and your service will never start.</p>
 <p>So, use with a little care but this should make your life a little easier.</p>
@@ -122,9 +129,9 @@ ServiceBase.Run(service);
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

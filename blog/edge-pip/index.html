@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2021-02-19 </div>
@@ -33,15 +36,15 @@
 <p>Here's a quick little helper to pop out video players in Microsoft Edge.</p>
 <h2>requestPictureInPicture</h2>
 <p>Edge (like Chrome these days) supports <a href="https://caniuse.com/?search=requestPictureInPicture">picture in picture mode</a> for videos but it's not always apparent how to actually pop out a videoplayer. Here's a quick one-liner that you can try in the browser console:</p>
-<p>document.getElementsByTagName('video')[0].requestPictureInPicture();</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript">document<span class="token punctuation">.</span><span class="token function">getElementsByTagName</span><span class="token punctuation">(</span><span class="token string">'video'</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">requestPictureInPicture</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>Run this in a page where a video element is present and it will unlock the actual video element from the browser for you to place wherever you want, right on top of all your other windows.</p>
 <p>Before</p>
-<p><img src="edge-video.png" alt="Before running the code"></p>
+<p><img src="edge-video.png" alt="Before running the code: a video playing inside the browser tab, with the console open next to it"></p>
 <p>After</p>
-<p><img src="edge-pip.png" alt="Before running the code"></p>
+<p><img src="edge-pip.png" alt="After running the code: the video floats in its own window, the tab says &quot;Playing in picture-in-picture&quot;"></p>
 <h2>Automate that</h2>
 <p>Because I want this to easy-access and don't want to type this into the console every time, we can create a bookmarklet that will do this for us. Here's how you do it:</p>
-<p><img src="favorite.png" alt="Create favorite"></p>
+<p><img src="favorite.png" alt="Edit favorite dialog in Edge, with the name &quot;Pop out video&quot; and the script as the URL"></p>
 <ol>
 <li>Create a new bookmark (from any page, we'll replace the url later)</li>
 <li>Edit the bookmark and give it a nice title</li>
@@ -60,9 +63,9 @@
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

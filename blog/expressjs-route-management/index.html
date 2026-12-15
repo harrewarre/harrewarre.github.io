@@ -9,83 +9,97 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2016-06-03 </div>
     <h1>Express route management</h1>
 <p>Setting up a webserver with Node and <a href="http://expressjs.com/">Express</a> is easy very easy.</p>
 <p>Here is a small example:</p>
-<p>var express = require(&quot;express&quot;);
-var app = express();</p>
-<p>app.get(&quot;/&quot;, function (request, response) {
-response.send(&quot;Hello world!&quot;);
-});</p>
-<p>app.listen(3000);</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> express <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"express"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> app <span class="token operator">=</span> <span class="token function">express</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+app<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">"/"</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">request<span class="token punctuation">,</span> response</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	response<span class="token punctuation">.</span><span class="token function">send</span><span class="token punctuation">(</span><span class="token string">"Hello world!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+app<span class="token punctuation">.</span><span class="token function">listen</span><span class="token punctuation">(</span><span class="token number">3000</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>Running this and navigating to <code>http://localhost:3000</code> will give you the following result:</p>
-<p><img src="hw.png" alt="Hello world"></p>
+<p><img src="hw.png" alt="Browser on localhost:3000 showing &quot;Hello world!&quot;"></p>
 <p>If you only have a few of those endpoints (<code>app.get</code> etc.) things will be fine living in the same <code>index.js</code> file. But what if this starts growing? You add more and more endpoints to your <code>index.js</code> and before you know it you have a 1500 line Javascript mess. Here is a good way of tackling that problem before it rears its head.</p>
 <p>Express exposes a Router that you use to register... routes :-). This router can be passed   back to express (as middleware) to link routes together using these routers. By nesting the routers we can separate every route into it's own folder or even file if we want.</p>
 <p>We'll be creating a simple web API that will greet you. Here is my file structure.</p>
-<p><img src="fs.png" alt="Filestructure"></p>
+<p><img src="fs.png" alt="File structure: back-end/queries has hello.js, controllers has an api folder with greeter.js and index.js, and the main index.js sits next to those two folders"></p>
 <p>Let's start with the basics, we need code that will format the greeting text, this lives in the <code>back-end\queries\hello.js</code> file.</p>
-<p>exports.formatGreeting = function (name) {
-return &quot;Hello &quot; + name + &quot;!&quot;;
-}</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript">exports<span class="token punctuation">.</span><span class="token function-variable function">formatGreeting</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">name</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	<span class="token keyword">return</span> <span class="token string">"Hello "</span> <span class="token operator">+</span> name <span class="token operator">+</span> <span class="token string">"!"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>The next step is creating the controller that will call this code when a request comes in on the API. The receiving endpoint lives in <code>greeter.js</code>.</p>
-<p>var router = require(&quot;express&quot;).Router();
-var hello = require(&quot;../../back-end/queries/hello&quot;);</p>
-<p>router.get(&quot;/&quot;, function (request, response) {
-response.send(&quot;Hello!&quot;);
-});</p>
-<p>router.get(&quot;/:name&quot;, function (request, response) {
-response.send(hello.formatGreeting(request.params.name));
-});</p>
-<p>module.exports = router;</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> router <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"express"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Router</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> hello <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"../../back-end/queries/hello"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+router<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">"/"</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">request<span class="token punctuation">,</span> response</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	response<span class="token punctuation">.</span><span class="token function">send</span><span class="token punctuation">(</span><span class="token string">"Hello!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+router<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">"/:name"</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">request<span class="token punctuation">,</span> response</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	response<span class="token punctuation">.</span><span class="token function">send</span><span class="token punctuation">(</span>hello<span class="token punctuation">.</span><span class="token function">formatGreeting</span><span class="token punctuation">(</span>request<span class="token punctuation">.</span>params<span class="token punctuation">.</span>name<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+module<span class="token punctuation">.</span>exports <span class="token operator">=</span> router<span class="token punctuation">;</span></code></pre>
 <p>We import the express module because we want to hook up endpoints to code and the <code>hello</code> module we created above to greet us. Instead of using the base of express we instantiate a router from it on which we create the endpoints. Notice how we only specify the last part of the route (<code>/</code> and <code>/:name</code>), we'll look at why in a bit. So we have an endpoint that returns <code>Hello!</code> if the <code>:name</code> parameter is not supplied and an endpoint that will return <code>Hello &lt;value of :name&gt;</code> if the <code>:name</code> parameter <strong>is</strong> supplied.</p>
 <p>The last line is very important, we export the entire router we created as the module, this let's us use the module as a router later.</p>
 <p>In the same folder as <code>greeter.js</code> sits an <code>index.js</code> file:</p>
-<p>var router = require(&quot;express&quot;).Router();</p>
-<p>router.use(&quot;/greet&quot;, require(&quot;./greeter&quot;));</p>
-<p>module.exports = router;</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> router <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"express"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Router</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+router<span class="token punctuation">.</span><span class="token function">use</span><span class="token punctuation">(</span><span class="token string">"/greet"</span><span class="token punctuation">,</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"./greeter"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+module<span class="token punctuation">.</span>exports <span class="token operator">=</span> router<span class="token punctuation">;</span></code></pre>
 <p>First, another router is created, this lets us define new routes. The <code>/greet</code> route is added to the router and we import the <code>greeter</code> module we created above. Remember that we exported the entire router from that module? Express now consumes that module as a router creating the routes <code>/greet</code> and <code>/greet/:name</code> in the process. The last step is exporting the newly created router again.</p>
 <p>Moving up to the root <code>index.js</code> file where the web app is started by node, we find the following code:</p>
-<p>var express = require(&quot;express&quot;);
-var app = express();</p>
-<p>app.use(&quot;/api&quot;, require(&quot;./controllers/api&quot;));</p>
-<p>app.listen(3000);</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> express <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"express"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">var</span> app <span class="token operator">=</span> <span class="token function">express</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+app<span class="token punctuation">.</span><span class="token function">use</span><span class="token punctuation">(</span><span class="token string">"/api"</span><span class="token punctuation">,</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"./controllers/api"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+app<span class="token punctuation">.</span><span class="token function">listen</span><span class="token punctuation">(</span><span class="token number">3000</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>We create an express app and create the <code>/api</code> route on it which we set to the router we created in the <code>api</code> folder. This creates the routes <code>/api/greet</code> and <code>/api/greet/:name</code> for us.</p>
 <p>Run the app from the command line using <code>node ./source</code> and browse to <code>http://localhost:3000/api/greet</code> and <code>http://localhost:3000/api/greet/world</code>.</p>
-<p><img src="fs-1.png" alt="Hello!"></p>
-<p><img src="fs-2.png" alt="Hello world!"></p>
+<p><img src="fs-1.png" alt="Browser on /api/greet showing &quot;Hello!&quot;"></p>
+<p><img src="fs-2.png" alt="Browser on /api/greet/world showing &quot;Hello world!&quot;"></p>
 <p>So why go through all this trouble? Adding a route is now trivial and it will not polute any existing files if you don't want it to. You can extend from any level by added new routes to the routers thate live at any level.</p>
 <p>Want to add a route that says goodbye? Let's do it!</p>
 <p>Create a file called <code>leaver.js</code> in the <code>api</code> folder with the following code.</p>
-<p>var router = require(&quot;express&quot;).Router();</p>
-<p>router.get(&quot;/&quot;, function (request, response) {
-response.send(&quot;Bye!&quot;);
-});</p>
-<p>module.exports = router;</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> router <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"express"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Router</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+router<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">"/"</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">request<span class="token punctuation">,</span> response</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	response<span class="token punctuation">.</span><span class="token function">send</span><span class="token punctuation">(</span><span class="token string">"Bye!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+module<span class="token punctuation">.</span>exports <span class="token operator">=</span> router<span class="token punctuation">;</span></code></pre>
 <p>Next, open the <code>index.js</code> file in the <code>api</code> folder and add the following line below the other <code>app.use(...)</code> call.</p>
-<p>router.use(&quot;/leave&quot;, require(&quot;./leaver&quot;));</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript">router<span class="token punctuation">.</span><span class="token function">use</span><span class="token punctuation">(</span><span class="token string">"/leave"</span><span class="token punctuation">,</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"./leaver"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>Run the app again and browse to <code>http://localhost:3000/api/leave</code>.</p>
-<p><img src="fs-3.png" alt="Bye"></p>
+<p><img src="fs-3.png" alt="Browser on /api/leave showing &quot;Bye!&quot;"></p>
 <p>You can extend this as deep as you want on as many files and folders as you like. Routes are very portable now as all it takes is hooking them up to another router. Added new routes is a breeze as you saw above.</p>
 <p>No more 1000 line <code>index.js</code> files! Enjoy!</p>
-<p>Demo code can be found <a href="https://github.com/harrewarre/nested-router-demo">here</a>.</p>
+<p>You can find <a href="https://github.com/harrewarre/nested-router-demo">the demo code on Github</a>.</p>
 
     <div class="tags">
         
@@ -100,9 +114,9 @@ response.send(&quot;Bye!&quot;);
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

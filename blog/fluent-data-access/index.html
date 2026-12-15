@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2015-05-06 </div>
@@ -32,68 +35,80 @@
 <p>Here comes Developer 2 and he also creates a piece of UI that displays user info. Developer 2 however, needs to display more than just the user info, he also needs the requests made by the user. And then GetUserInfoWithRequests(…) is created next to the already existing GetUserInfo method.</p>
 <p>Developer 3 wants to display some user info as well, but not just the info by itself, and also without the requests but WITH the users team information. Can you guess what happens? … Right. GetUserInfoWithTeamMembers(…) is added to our list.</p>
 <p>So we now have three methods that do something similar, but not quite the same:</p>
-<p>GetUserInfo(…)
-GetUserInfoWithRequests(…)
-GetUserInfoWithTeamMembers(…)</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token function">GetUserInfo</span><span class="token punctuation">(</span>…<span class="token punctuation">)</span>
+<span class="token function">GetUserInfoWithRequests</span><span class="token punctuation">(</span>…<span class="token punctuation">)</span>
+<span class="token function">GetUserInfoWithTeamMembers</span><span class="token punctuation">(</span>…<span class="token punctuation">)</span></code></pre>
 <p>If you let this run uncontrolled it will turn in to a maintenance nightmare! We could simply end the discussion and say it’s a lack of discipline within the team, but there is a nice way to help prevent this through code!</p>
 <p>What is needed is a query-building object that will handle the loading of all this data for us. Without resorting to separate methods that all touch the database.</p>
 <p>This query-building object has at least one method: Fetch(). The fetch method is the only method that will touch the database. The constructor of our object will take in the key on which to filter. In our example, this would probably be the primary key for the user in our database. Lets call it a UserInfoRetriever to match the example.</p>
-<p>public class UserInfoRetriever
-{
-readonly int _userId;</p>
-<p>public UserInfoRetriever(int userId)
-{
-_userId = userId;
-}</p>
-<p>public User Fetch()
-{
-using (var context = new DbContext())
-{
-return context.Users.Where(u =&gt; u.UserId == _userId).SingleOrDefault();
-}
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">UserInfoRetriever</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">readonly</span> <span class="token class-name"><span class="token keyword">int</span></span> _userId<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">UserInfoRetriever</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> userId<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _userId <span class="token operator">=</span> userId<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token return-type class-name">User</span> <span class="token function">Fetch</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">using</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> context <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">DbContext</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> context<span class="token punctuation">.</span>Users<span class="token punctuation">.</span><span class="token function">Where</span><span class="token punctuation">(</span>u <span class="token operator">=></span> u<span class="token punctuation">.</span>UserId <span class="token operator">==</span> _userId<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">SingleOrDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>The code above is what this might look like for the first method in our set of three. But we have more! Lets expand the class a bit further to support the other scenarios.</p>
-<p>public class UserInfoRetriever
-{
-readonly int _userId;</p>
-<p>bool _withRequests;
-bool _withTeamMembers;</p>
-<p>public UserInfoRetriever(int userId)
-{
-_userId = userId;
-}</p>
-<p>public UserInfoRetriever WithRequests()
-{
-_withRequests = true;
-return this;
-}</p>
-<p>public UserInfoRetriever WithTeamMembers()
-{
-_withTeamMembers = true;
-return this;
-}</p>
-<p>public User Fetch()
-{
-using (var context = new DbContext())
-{
-var users = context.Users;</p>
-<p>if (_withRequests)
-{
-users.Include(&quot;Requests&quot;);
-}</p>
-<p>if (_withTeamMembers)
-{
-users.Include(&quot;TeamMembers&quot;);
-}</p>
-<p>return context.Users.Where(u =&gt; u.UserId == _userId).SingleOrDefault();
-}
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">UserInfoRetriever</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">readonly</span> <span class="token class-name"><span class="token keyword">int</span></span> _userId<span class="token punctuation">;</span>
+
+    <span class="token class-name"><span class="token keyword">bool</span></span> _withRequests<span class="token punctuation">;</span>
+    <span class="token class-name"><span class="token keyword">bool</span></span> _withTeamMembers<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">UserInfoRetriever</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> userId<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _userId <span class="token operator">=</span> userId<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token return-type class-name">UserInfoRetriever</span> <span class="token function">WithRequests</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _withRequests <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token return-type class-name">UserInfoRetriever</span> <span class="token function">WithTeamMembers</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _withTeamMembers <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token return-type class-name">User</span> <span class="token function">Fetch</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">using</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> context <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">DbContext</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> users <span class="token operator">=</span> context<span class="token punctuation">.</span>Users<span class="token punctuation">;</span>
+
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>_withRequests<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                users<span class="token punctuation">.</span><span class="token function">Include</span><span class="token punctuation">(</span><span class="token string">"Requests"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>_withTeamMembers<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                users<span class="token punctuation">.</span><span class="token function">Include</span><span class="token punctuation">(</span><span class="token string">"TeamMembers"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+
+            <span class="token keyword">return</span> context<span class="token punctuation">.</span>Users<span class="token punctuation">.</span><span class="token function">Where</span><span class="token punctuation">(</span>u <span class="token operator">=></span> u<span class="token punctuation">.</span>UserId <span class="token operator">==</span> _userId<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">SingleOrDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>This version of the class implements two extra methods. They only change the bools on our class and then returns itself. This is where the cool stuff is at. Because we return to ourselves in the methods, we can chain them together to form queries as we see fit like this:</p>
-<p>var userInfo = new UserInfoRetriever(10).Fetch();</p>
-<p>var userInfo = new UserInfoRetriever(10).WithTeamMembers().WithRequests().Fetch();</p>
-<p>var userInfo = new UserInfoRetriever(10).WithRequests().Fetch();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> userInfo <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">UserInfoRetriever</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Fetch</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">var</span></span> userInfo <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">UserInfoRetriever</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">WithTeamMembers</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">WithRequests</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Fetch</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">var</span></span> userInfo <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">UserInfoRetriever</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">WithRequests</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Fetch</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>var userInfo = new UserInfoRetriever(10).WithTeamMembers().Fetch();
 As you can see, we can load the data any way we like and our data-access code is still all in one place (in the Fetch() method). Adding new scenarios is very easy and it prevents (with a little discipline of course :-)) willy-nilly methods that all handle their own data-access.</p>
 
@@ -106,9 +121,9 @@ As you can see, we can load the data any way we like and our data-access code is
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

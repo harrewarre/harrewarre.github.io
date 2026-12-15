@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2017-04-20 </div>
@@ -30,25 +33,25 @@
 <p>User secrets are what you use for settings in a .NET Core app that you don't want committed to your public repos (think API keys, passwords, anything sensitive). You map out your actual settings and they override them with the values from the secrets, which are stored outside of the tracked source folder.</p>
 <p>On windows the user secrets folder is located here: <code>%APPDATA%\microsoft\UserSecrets</code>. Let's have a look at how use them with the new tooling for .NET Core that came out recently.</p>
 <p>Create a little test project to play around, I've used a webapi project for these examples. Create the project in a folder of your choosing with the <code>dotnet new webapi</code> command.</p>
-<p><img src="setup.png" alt="Project setup"></p>
+<p><img src="setup.png" alt="PowerShell after running dotnet new webapi, dotnet restore and opening the project in VS Code"></p>
 <p>Restore the packages (<code>dotnet restore</code>) and open the project (<code>code .</code> I'm using Visual Studio Code).</p>
 <p>The command to set up user secrets is <code>dotnet user-secrets</code> but before we can use it, we need to tell <code>dotnet</code> that it is part of our project. To enable the user secrets tooling we need to make a change to the <code>.csproj</code> file. Open the project file and add the following code.</p>
-<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ItemGroup</span><span class="token punctuation">></span></span>
+<pre tabindex="0" class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ItemGroup</span><span class="token punctuation">></span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>DotNetCliToolReference</span> <span class="token attr-name">Include</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.Extensions.SecretManager.Tools<span class="token punctuation">"</span></span> <span class="token attr-name">Version</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1.0.0-msbuild3-final<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ItemGroup</span><span class="token punctuation">></span></span></code></pre>
 <p>To enable the use of secrets in the configuration system add the following package reference:</p>
-<p><PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="1.1.1" /></p>
-<p><img src="code-1.png" alt="csproj change"></p>
+<pre tabindex="0" class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PackageReference</span> <span class="token attr-name">Include</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.Extensions.Configuration.UserSecrets<span class="token punctuation">"</span></span> <span class="token attr-name">Version</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1.1.1<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
+<p><img src="code-1.png" alt="The csproj file with the UserSecrets package reference added"></p>
 <p>Save the <code>.csproj</code> file and restore the packages. You need to run the <code>restore</code> command before you can start using the <code>user-secret</code> command! Otherwise the additional tooling isn't available to the <code>dotnet</code> command. To make sure we have it all set up, run the <code>dotnet user-secrets -h</code> to what it offers.</p>
-<p><img src="user-secrets-h.png" alt="user-secrets-h"></p>
+<p><img src="user-secrets-h.png" alt="Help output of dotnet user-secrets, listing the clear, list, remove and set commands"></p>
 <p>We need one last component before we can start adding settings and secrets to our project. We need to give the project a unique id that identifies the user secrets file that belongs to this project. Go back to the <code>.csproj</code> file and add the following code to it:</p>
-<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PropertyGroup</span><span class="token punctuation">></span></span>
+<pre tabindex="0" class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PropertyGroup</span><span class="token punctuation">></span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>UserSecretsId</span><span class="token punctuation">></span></span>demo-project-secrets<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>UserSecretsId</span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>PropertyGroup</span><span class="token punctuation">></span></span></code></pre>
 <p>You can choose any name you want but remember that it serves as an identifier for the project!</p>
-<p><img src="propgroup.png" alt="propgroup"></p>
+<p><img src="propgroup.png" alt="The csproj file with a PropertyGroup that sets UserSecretsId to demo-project-secrets"></p>
 <p>Let's add a setting to the <code>appsettings.json</code> file and create a secret override for it using the <code>user-secrets</code> tooling.</p>
-<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+<pre tabindex="0" class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"Logging"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"IncludeScopes"</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
     <span class="token property">"LogLevel"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
@@ -61,62 +64,68 @@
 <span class="token punctuation">}</span></code></pre>
 <p>I chose an extra group <code>Settings</code> with a setting called <code>SomeApiKey</code> with the value <code>abcdef</code>. Grab the command line and add the a secret override for this setting to the user secrets file: <code>dotnet user-secrets set Settings:SomeApiKey secretapikey</code>. Note the <code>:</code> between Settings and SomeApiKey. The tooling does not support nested objects the way JSON describes them. Instead, the properties are flattened and then written to a JSON object without nesting. The .NET Core configuration system doesn't care about the literal notation of the settings and will read them correctly when it loads the configuration files. The only requirement is that any nesting is noted with the <code>:</code> separator (think folder paths in explorer, except it's now JSON :-)</p>
 <p>If we go and look in the secrets folder (<code>%APPDATA%\microsoft\UserSecrets\</code>) we will find a folder with our key as its name containing a <code>secrets.json</code> file.</p>
-<p><img src="json.png" alt="secrets.json"></p>
+<p><img src="json.png" alt="The secrets.json file in the demo-project-secrets folder, with Settings:SomeApiKey set to &quot;secretapikey&quot;"></p>
 <h2>Using the user secrets in a project</h2>
 <p>Now that we have all this set up, we need to tell the configuration system of your project that we have user secrets and that it should load them when we are in development mode. As mentioned above, these user secrets are strictly for things you don't want ending up in your source repositories where they are possibly out in the open! Use them for development purposes only.</p>
 <p>We'll run down some code to get the settings up and running. Open the <code>Startup.cs</code> file and go to the <code>Startup(HostingEnvironment env)</code> method. Update the method body to the following code below. Note that the development check goes at the end of the builder config chain.. This ensures that any config that was previously loaded is overwritten by a secret if we have one.</p>
-<p>var builder = new ConfigurationBuilder()
-.SetBasePath(env.ContentRootPath)
-.AddJsonFile(&quot;appsettings.json&quot;, optional: false, reloadOnChange: true)
-.AddJsonFile($&quot;appsettings.{env.EnvironmentName}.json&quot;, optional: true)
-.AddEnvironmentVariables();</p>
-<p>if(env.IsDevelopment())
-{
-builder.AddUserSecrets<Startup>();
-}</p>
-<p>Configuration = builder.Build();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> builder <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">ConfigurationBuilder</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+	<span class="token punctuation">.</span><span class="token function">SetBasePath</span><span class="token punctuation">(</span>env<span class="token punctuation">.</span>ContentRootPath<span class="token punctuation">)</span>
+	<span class="token punctuation">.</span><span class="token function">AddJsonFile</span><span class="token punctuation">(</span><span class="token string">"appsettings.json"</span><span class="token punctuation">,</span> <span class="token named-parameter punctuation">optional</span><span class="token punctuation">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span> <span class="token named-parameter punctuation">reloadOnChange</span><span class="token punctuation">:</span> <span class="token boolean">true</span><span class="token punctuation">)</span>
+	<span class="token punctuation">.</span><span class="token function">AddJsonFile</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"appsettings.</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">env<span class="token punctuation">.</span>EnvironmentName</span><span class="token punctuation">}</span></span><span class="token string">.json"</span></span><span class="token punctuation">,</span> <span class="token named-parameter punctuation">optional</span><span class="token punctuation">:</span> <span class="token boolean">true</span><span class="token punctuation">)</span>
+	<span class="token punctuation">.</span><span class="token function">AddEnvironmentVariables</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span><span class="token punctuation">(</span>env<span class="token punctuation">.</span><span class="token function">IsDevelopment</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+	builder<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">AddUserSecrets</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>Startup<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+Configuration <span class="token operator">=</span> builder<span class="token punctuation">.</span><span class="token function">Build</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>Register the options as a dependency in the <code>ConfigureServices</code> method:</p>
-<p>public void ConfigureServices(IServiceCollection services)
-{
-services.AddOptions();
-services.Configure<Settings>(Configuration.GetSection(&quot;Settings&quot;));</p>
-<p>// Add framework services.
-services.AddMvc();
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">ConfigureServices</span><span class="token punctuation">(</span><span class="token class-name">IServiceCollection</span> services<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+	services<span class="token punctuation">.</span><span class="token function">AddOptions</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+	services<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Configure</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>Settings<span class="token punctuation">></span></span></span><span class="token punctuation">(</span>Configuration<span class="token punctuation">.</span><span class="token function">GetSection</span><span class="token punctuation">(</span><span class="token string">"Settings"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+	<span class="token comment">// Add framework services.</span>
+	services<span class="token punctuation">.</span><span class="token function">AddMvc</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>The following class is used to create a typed representation of our settings.</p>
-<p>namespace secrets.Model
-{
-public class Settings
-{
-public string SomeApiKey { get; set; }
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">namespace</span> <span class="token namespace">secrets<span class="token punctuation">.</span>Model</span>
+<span class="token punctuation">{</span>
+	<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">Settings</span>
+	<span class="token punctuation">{</span>
+		<span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> SomeApiKey <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+	<span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>Because we have a class (<code>Settings</code>) for our settings that is available in the services collection we can inject the settings into a controller. Add a new controller to expose our setting value that receives the options from the configuration system via constructor injection.</p>
-<p>using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
-using secrets.Model;</p>
-<p>namespace secrets.Controllers
-{
-[Route(&quot;api/[controller]&quot;)]
-public class ConfigController : Controller
-{
-private readonly Settings _settings;</p>
-<p>public ConfigController (IOptions<Settings> settings)
-{
-_settings = settings.Value;
-}</p>
-<p>[HttpGet]
-public string ConfiguredKey()
-{
-return _settings.SomeApiKey;
-}
-}
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">Microsoft<span class="token punctuation">.</span>AspNetCore<span class="token punctuation">.</span>Mvc</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">Microsoft<span class="token punctuation">.</span>Extensions<span class="token punctuation">.</span>Options</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">secrets<span class="token punctuation">.</span>Model</span><span class="token punctuation">;</span>
+
+<span class="token keyword">namespace</span> <span class="token namespace">secrets<span class="token punctuation">.</span>Controllers</span>
+<span class="token punctuation">{</span>
+	<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Route</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"api/[controller]"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+	<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">ConfigController</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">Controller</span></span>
+	<span class="token punctuation">{</span>
+		<span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">Settings</span> _settings<span class="token punctuation">;</span>
+
+		<span class="token keyword">public</span> ConfigController <span class="token punctuation">(</span><span class="token class-name">IOptions<span class="token punctuation">&lt;</span>Settings<span class="token punctuation">></span></span> settings<span class="token punctuation">)</span>
+		<span class="token punctuation">{</span>
+			_settings <span class="token operator">=</span> settings<span class="token punctuation">.</span>Value<span class="token punctuation">;</span>
+		<span class="token punctuation">}</span>
+
+		<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpGet</span></span><span class="token punctuation">]</span>
+		<span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> <span class="token function">ConfiguredKey</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+		<span class="token punctuation">{</span>
+			<span class="token keyword">return</span> _settings<span class="token punctuation">.</span>SomeApiKey<span class="token punctuation">;</span>
+		<span class="token punctuation">}</span>
+	<span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>Run the project and point your browser to <code>http://localhost:&lt;port&gt;/api/Config</code> (the port can vary, look at the console output to see which one it chose). If all the stuff we did so far is set up right you should get the following response from the api:</p>
-<p><img src="response.png" alt="Response"></p>
+<p><img src="response.png" alt="Browser showing the API response: secretapikey"></p>
 <p>It gives us the value from <code>secrets.json</code> we configured earlier! Even though our <code>appSettings.json</code> file says that the value should be <code>abcdef</code>. You can now safely commit a dummy setting to your repo in the appSettings and keep the real value locally on your development system.</p>
 <p>One last test to make sure we can still get the actual value from <code>appSettings.json</code>. Remove the secret from our secrets file by running the following command: <code>dotnet user-secrets remove Settings:SomeApiKey</code>. Run the project again and call the <code>Config</code> endpoint.</p>
-<p><img src="response2.png" alt="Response 2"></p>
+<p><img src="response2.png" alt="Browser showing the API response: abcdef"></p>
 <p>Knowing all this, you can now start using user secrets on a per-project basis and prevent leaking those keys, passwords and other sensitive things in a commit to your (possibly) public repo. We even covered a good part of the configuration system to boot. Just keep in mind that this system is only intended for the development cycle and nothing beyond that. Use environment variables where possible on the hosting environment, that way, you have no settings to struggle with and you can set empty values in the appSettings file.</p>
 <p>Keep those secrets secret!</p>
 
@@ -129,9 +138,9 @@ return _settings.SomeApiKey;
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

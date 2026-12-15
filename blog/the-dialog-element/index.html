@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2016-07-06 </div>
@@ -30,24 +33,24 @@
 <p>I was grinding my teeth on a z-index problem today. I needed to cover the entire webpage to show something was happening and nothing else was to interrupt. Some elements (for whatever reasons) were poking through the overlay and nothing seemed to fix my problem with the plain old <code>position: fixed</code> element I was using to cover the page.</p>
 <p>So after getting fed up with looking for possible fixes I spent a bit of time looking for alternatives and came across the <code>&lt;dialog&gt;</code> element.</p>
 <p>First things first, the <code>&lt;dialog&gt;</code> element isn't all that well supported. At the time or writing, <a href="http://caniuse.com/#search=dialog">support looks like this</a>.</p>
-<p><img src="dialoguse.PNG" alt="Sad dialog is sad"></p>
+<p><img src="dialoguse.PNG" alt="Browser support table for the dialog element, mostly red with only Chrome and Opera supporting it"></p>
 <p>Chrome and Opera have support for it, the rest is out... Sad times. <strong>BUT!</strong> I am very lucky, I only need to support a few versions of <a href="http://www.chromium.org/">Chromium</a> (what Chrome is based on) running in kiosk mode and I <em>can</em> use the <code>&lt;dialog&gt;</code> element.</p>
-<p>So, what is this <code>&lt;dialog&gt;</code> all about? The full spec is <a href="https://html.spec.whatwg.org/multipage/forms.html#the-dialog-element">here</a> but read on for the quick and easy.</p>
+<p>So, what is this <code>&lt;dialog&gt;</code> all about? There is <a href="https://html.spec.whatwg.org/multipage/forms.html#the-dialog-element">a full spec for the dialog element</a> but read on for the quick and easy.</p>
 <p>The <code>&lt;dialog&gt;</code> element is just a plain old HTML element and can be used as such.</p>
-<p><dialog id="myDialog">...</dialog></p>
+<pre tabindex="0" class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dialog</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>myDialog<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>...<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dialog</span><span class="token punctuation">></span></span></code></pre>
 <p>It has some handy properties as well. There is the <code>open</code> attribute. Putting it on the element will make the dialog show itself by default.</p>
-<p><dialog id="myDialog" open>...</dialog></p>
+<pre tabindex="0" class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>dialog</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>myDialog<span class="token punctuation">"</span></span> <span class="token attr-name">open</span><span class="token punctuation">></span></span>...<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>dialog</span><span class="token punctuation">></span></span></code></pre>
 <p>The real power lies in its very simple API you can use in your scripts. It has an <code>show</code>, <code>showModal</code> and <code>close</code> function. To get access to the elements API, all you need is select the element.</p>
-<p>var popup = document.getElementById(&quot;myDialog&quot;);</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> popup <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"myDialog"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>The <code>show</code> and <code>close</code> functions do exactly what you'd expect, they show and hide the dialog.</p>
-<p>var someElement = document.getElementById(&quot;thing&quot;).addEventListener(&quot;click&quot;, function () {
-popup.show(); // or .close() or .showModal()
-});</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> someElement <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"thing"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	popup<span class="token punctuation">.</span><span class="token function">show</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// or .close() or .showModal()</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>The <code>showModal</code> function adds an overlay below the dialog but above every other element in the DOM making it impossible to interact with other elements on the page.</p>
 <p>As far as styling goes, the dialog is just an HTML element and can be styled as such. One notable exception to this is the <code>::backdrop</code> selector that you can apply to the dialog element. This controls the look of the overlay that is created when the dialog is displaying as a modal dialog.</p>
-<p>.yourDialog::backdrop {
-background-color: rgba(0, 0, 0, .25);
-}</p>
+<pre tabindex="0" class="language-css"><code class="language-css"><span class="token selector">.yourDialog::backdrop</span> <span class="token punctuation">{</span>
+	<span class="token property">background-color</span><span class="token punctuation">:</span> <span class="token function">rgba</span><span class="token punctuation">(</span>0<span class="token punctuation">,</span> 0<span class="token punctuation">,</span> 0<span class="token punctuation">,</span> .25<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
 <p>It has made creation of popups and dialogs a whole lot easier for me but browser support need to catch up big time before we can start using this in the wild. There are polyfills to fill the gap, but it's a really big gap with only a handful of browsers offering support but that's a call you'll have to make for yourself.</p>
 <p>To wrap it all up, here is a simple demo (that will not work in some browsers - use Chrome) showing off the basic usage of a dialog. Have fun!</p>
 <p data-height="300" data-theme-id="14183" data-slug-hash="EyvyZO" data-default-tab="js,result" data-user="Harrewarre" data-embed-version="2" class="codepen">See the Pen <a href="http://codepen.io/Harrewarre/pen/EyvyZO/">Simple dialog demo</a> by Sander Harrewijnen (<a href="http://codepen.io/Harrewarre">@Harrewarre</a>) on <a href="http://codepen.io">CodePen</a>.</p>
@@ -65,9 +68,9 @@ background-color: rgba(0, 0, 0, .25);
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

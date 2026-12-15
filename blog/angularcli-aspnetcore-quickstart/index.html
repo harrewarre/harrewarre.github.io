@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2018-01-02 </div>
@@ -37,136 +40,145 @@
 <li><a href="https://cli.angular.io/">angular-cli</a> which we'll install using NPM.</li>
 </ol>
 <p>Open a command prompt and run the following command:</p>
-<p>npm install @angular/cli -g</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token function">npm</span> <span class="token function">install</span> @angular/cli <span class="token parameter variable">-g</span></code></pre>
 <p>This will install the angular tooling globally. Time to start creating things!</p>
 <h2>Project setup.</h2>
 <p>Find a nice spot on your harddisk where the project will live, I'm starting in <code>C:\workspace\angular</code>. Next, grab a command prompt and run <code>ng new AngularAspNetCore</code>.
 The <code>angular-cli</code> will create a new folder called <code>AngularAspNetCore</code> with a new blank angular project inside. Something along the lines below should appear and the angular project is done (for now).</p>
-<p>C:\workspace\angular&gt; ng new AngularAspNetCore
+<pre tabindex="0" class="language-plaintext"><code class="language-plaintext">C:\workspace\angular> ng new AngularAspNetCore
 create AngularAspNetCore/e2e/app.e2e-spec.ts (302 bytes)
 create AngularAspNetCore/e2e/app.po.ts (208 bytes)
-<snip>
+&lt;snip>
 Installed packages for tooling via npm.
 Successfully initialized git.
-Project 'AngularAspNetCore' successfully created.</p>
+Project 'AngularAspNetCore' successfully created.</code></pre>
 <p>Up next is the aspnet core web API project. Move into the <code>AngularAspNetCore</code> folder and create a new web API project with the following command:</p>
-<p>dotnet new webapi</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell">dotnet new webapi</code></pre>
 <p>Something like below will spew out on the command line:</p>
-<p>PS C:\workspace\angular\AngularAspNetCore&gt; dotnet new webapi
-The template &quot;ASP.NET Core Web API&quot; was created successfully.</p>
-<p>Processing post-creation actions...
+<pre tabindex="0" class="language-plaintext"><code class="language-plaintext">PS C:\workspace\angular\AngularAspNetCore> dotnet new webapi
+The template "ASP.NET Core Web API" was created successfully.
+
+Processing post-creation actions...
 Running 'dotnet restore' on C:\workspace\angular\AngularAspNetCore\AngularAspNetCore.csproj...
-<snip>
-Restore completed in 3,2 sec for C:\workspace\angular\AngularAspNetCore\AngularAspNetCore.csproj.</p>
-<p>Restore succeeded.</p>
+&lt;snip>
+Restore completed in 3,2 sec for C:\workspace\angular\AngularAspNetCore\AngularAspNetCore.csproj.
+
+Restore succeeded.</code></pre>
 <h2>Pulling it all together.</h2>
 <p>The core of the project is now done, but we need to make some changes first. The aspnet core project we created serves as an API, but it won't serve files to the browser. Let's fix that first.
 Pull up your editor of choice and open our newly created project. Open the <code>Startup.cs</code> file and look at the <code>Configure</code> method. The thing we want to add will let our back-end serve static files and also service a default document (<code>index.html</code>).</p>
 <p>Update the following:</p>
-<p>app.UseMvc();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">app<span class="token punctuation">.</span><span class="token function">UseMvc</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>To:</p>
-<p>app.UseDefaultFiles();
-app.UseStaticFiles();
-app.UseMvc();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">app<span class="token punctuation">.</span><span class="token function">UseDefaultFiles</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+app<span class="token punctuation">.</span><span class="token function">UseStaticFiles</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+app<span class="token punctuation">.</span><span class="token function">UseMvc</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>Next open the <code>Program.cs</code> file and look at the <code>Main</code> method. We need to set the ContentRoot of the web app so that we can serve files from it.
 This will let our API project also serve static content and serve a default document (index.html in our case) when the browser hits the root of the web app (ie: the / url).</p>
 <p>Change this:</p>
-<p>public static IWebHost BuildWebHost(string[] args) =&gt;
-WebHost.CreateDefaultBuilder(args)
-.UseStartup<Startup>()
-.Build();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name">IWebHost</span> <span class="token function">BuildWebHost</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> args<span class="token punctuation">)</span> <span class="token operator">=></span>
+	WebHost<span class="token punctuation">.</span><span class="token function">CreateDefaultBuilder</span><span class="token punctuation">(</span>args<span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token generic-method"><span class="token function">UseStartup</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>Startup<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token function">Build</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>To this:</p>
-<p>public static IWebHost BuildWebHost(string[] args) =&gt;
-WebHost.CreateDefaultBuilder(args)
-.UseContentRoot(Directory.GetCurrentDirectory())
-.UseStartup<Startup>()
-.Build();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name">IWebHost</span> <span class="token function">BuildWebHost</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> args<span class="token punctuation">)</span> <span class="token operator">=></span>
+	WebHost<span class="token punctuation">.</span><span class="token function">CreateDefaultBuilder</span><span class="token punctuation">(</span>args<span class="token punctuation">)</span>
+		<span class="token punctuation">.</span><span class="token function">UseContentRoot</span><span class="token punctuation">(</span>Directory<span class="token punctuation">.</span><span class="token function">GetCurrentDirectory</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token generic-method"><span class="token function">UseStartup</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>Startup<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token function">Build</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>This tells the dotnet runtime where all the files can be found.</p>
 <p>The next change is done in <code>.angular-cli.json</code>, this file controls all the things that <code>ng build</code> will do with our angular app. Find the <code>apps</code> section and look for <code>outDir</code>.</p>
-<p>&quot;apps&quot;: [
-{
-<snip>
-&quot;outDir&quot;: &quot;wwwroot&quot;,
-<snip>
-}
-]</p>
+<pre tabindex="0" class="language-json"><code class="language-json"><span class="token property">"apps"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+	<span class="token punctuation">{</span>
+		&lt;snip>
+		<span class="token property">"outDir"</span><span class="token operator">:</span> <span class="token string">"wwwroot"</span><span class="token punctuation">,</span>
+		&lt;snip>
+	<span class="token punctuation">}</span>
+<span class="token punctuation">]</span></code></pre>
 <p>It points to the <code>dist</code> folder by default for the compiled angular app. We are hosting this from aspnet core which uses the <code>wwwroot</code> folder for static content so go ahead and change <code>dist</code> to <code>wwwroot</code>.</p>
 <p>To make sure we got this right, it's time to start it all up. First thing is building the angular app. Pull up the command prompt again and run <code>ng build</code> inside the project folder. This creates the angular app in the <code>wwwroot</code> folder.
 Next run <code>dotnet build</code> to compile the API, after that run <code>dotnet run</code> to start it up. Open a browser and go the URL that was given after running running the API project (in my case http://localhost:5000). You should be greeted with the following
 default angular page:</p>
-<p><img src="angular.png" alt="Angular app"></p>
+<p><img src="angular.png" alt="The default Angular welcome page running on localhost:5000"></p>
 <h2>Auto-reloading.</h2>
 <p>So we have the basics down, but there is a problem. Every time we change something, we need to run <code>ng build</code> and refresh the page. We are not yet using the hot reloading that the angular CLI can give us. To get the hot reloading to work we would have to run <code>ng serve</code> instead of <code>ng build</code>.
 The former will wait for changes and rebuild the app on the fly, the latter will only build when the command is given. Running <code>ng serve</code> will start a seperate webserver that hosts only the angular content, that might work for some cases but we since our web API project will also spin up a webserver we are
 dealing with 2 webservers instead of just one that serves everything. To get around this we need to proxy some http calls to our web API project, but not everything.</p>
 <p>To tell the angular webserver that we want to proxy certain requests, we need to add a file to our project: <code>proxy.conf.json</code>.
 Create the file and add the following code to it:</p>
-<p>{
-&quot;/api&quot;: {
-&quot;target&quot;: &quot;http://localhost:5000&quot;,
-&quot;secure&quot;: false
-}
-}</p>
+<pre tabindex="0" class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+	<span class="token property">"/api"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+		<span class="token property">"target"</span><span class="token operator">:</span> <span class="token string">"http://localhost:5000"</span><span class="token punctuation">,</span>
+		<span class="token property">"secure"</span><span class="token operator">:</span> <span class="token boolean">false</span>
+	<span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>This will forward any requests to a URL that points to a route starting with <code>/api</code> to <code>localhost:5000</code> which is where our API is running. To test this you can update the following pieces of code:</p>
 <p>app.module.ts</p>
-<p>import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
-import { HttpClientModule } from '@angular/common/http';</p>
-<p>import { AppComponent } from './app.component';</p>
-<p>@NgModule({
-declarations: [
-AppComponent
-],
-imports: [
-BrowserModule,
-HttpClientModule
-],
-providers: [],
-bootstrap: [AppComponent]
-})
-export class AppModule { }</p>
+<pre tabindex="0" class="language-typescript"><code class="language-typescript"><span class="token keyword">import</span> <span class="token punctuation">{</span> BrowserModule <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@angular/platform-browser'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> NgModule <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@angular/core'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> HttpClientModule <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@angular/common/http'</span><span class="token punctuation">;</span>
+
+<span class="token keyword">import</span> <span class="token punctuation">{</span> AppComponent <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'./app.component'</span><span class="token punctuation">;</span>
+
+
+<span class="token decorator"><span class="token at operator">@</span><span class="token function">NgModule</span></span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+  declarations<span class="token operator">:</span> <span class="token punctuation">[</span>
+	AppComponent
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  imports<span class="token operator">:</span> <span class="token punctuation">[</span>
+	BrowserModule<span class="token punctuation">,</span>
+	HttpClientModule
+  <span class="token punctuation">]</span><span class="token punctuation">,</span>
+  providers<span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+  bootstrap<span class="token operator">:</span> <span class="token punctuation">[</span>AppComponent<span class="token punctuation">]</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword">export</span> <span class="token keyword">class</span> <span class="token class-name">AppModule</span> <span class="token punctuation">{</span> <span class="token punctuation">}</span></code></pre>
 <p>(Import the HttpClientModule so we can inject it into other things.)</p>
 <p>app.component.ts</p>
-<p>import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';</p>
-<p>@Component({
-selector: 'app-root',
-templateUrl: './app.component.html',
-styleUrls: ['./app.component.css']
-})</p>
-<p>export class AppComponent implements OnInit {
-title = 'app';
-result = [];</p>
-<p>constructor(private http: HttpClient) { }
-ngOnInit(): void {</p>
-<p>this.http.get('/api/values').subscribe(data =&gt; {
-console.log(data);
-this.result = &lt;any[]&gt;data;
-});
-}
-}</p>
+<pre tabindex="0" class="language-typescript"><code class="language-typescript"><span class="token keyword">import</span> <span class="token punctuation">{</span> Component<span class="token punctuation">,</span> OnInit <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@angular/core'</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token punctuation">{</span> HttpClient <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">'@angular/common/http'</span><span class="token punctuation">;</span>
+
+<span class="token decorator"><span class="token at operator">@</span><span class="token function">Component</span></span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+  selector<span class="token operator">:</span> <span class="token string">'app-root'</span><span class="token punctuation">,</span>
+  templateUrl<span class="token operator">:</span> <span class="token string">'./app.component.html'</span><span class="token punctuation">,</span>
+  styleUrls<span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">'./app.component.css'</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token keyword">export</span> <span class="token keyword">class</span> <span class="token class-name">AppComponent</span> <span class="token keyword">implements</span> <span class="token class-name">OnInit</span> <span class="token punctuation">{</span>
+  title <span class="token operator">=</span> <span class="token string">'app'</span><span class="token punctuation">;</span>
+  result <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+  <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token keyword">private</span> http<span class="token operator">:</span> HttpClient<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token punctuation">}</span>
+  <span class="token function">ngOnInit</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token keyword">void</span> <span class="token punctuation">{</span>
+
+	<span class="token keyword">this</span><span class="token punctuation">.</span>http<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'/api/values'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">subscribe</span><span class="token punctuation">(</span>data <span class="token operator">=></span> <span class="token punctuation">{</span>
+	  <span class="token builtin">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+	  <span class="token keyword">this</span><span class="token punctuation">.</span>result <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token builtin">any</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token operator">></span>data<span class="token punctuation">;</span>
+	<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>(Add some init code to the app module to request some data from our API - on another webserver!)</p>
 <p>And add the following to the end of app.component.html</p>
-<p><div>
-<div>Values found: </div>
-&lt;div *ngFor=&quot;let val of result&quot;&gt;</div>
-</div></p>
+<pre tabindex="0" class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">></span></span>Values found: {{ result.length }}<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">*ngFor</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>let val of result<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>{{ val }}<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
 <p>(Render the data we got from the API)</p>
 <p>If you've updated all the code to make an HTTP request to the webserver we can start things back up. First run the webserver:</p>
-<p>dotnet run</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell">dotnet run</code></pre>
 <p>When it's up and running, open a second command prompt and run the following to start serving the angular web app:</p>
-<p>ng serve --proxy-config proxy.conf.json</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell">ng serve --proxy-config proxy.conf.json</code></pre>
 <p>This will launch a second webserver hosting the angular app with hot reloading enabled, our proxy configuration will make sure that any request to URLs starting with <code>/api</code> will be forwarded to our web API. If you've done all of the above and browse to the angular app URL (http://localhost:4200 for me), you should be seeing this page:</p>
-<p><img src="angular-serve.png" alt="Angular app"></p>
+<p><img src="angular-serve.png" alt="The Angular welcome page on localhost:4200, now listing the two values from the API at the bottom"></p>
 <p>It's a lot to take in all at once, but this is a once-per-project setup. You'll get all the nice reloading features while still being able to debug the &quot;real&quot; API when working on the client-side app. Bonus points if you also enable watching on the web API project and you'll get hot reloading on both ends.</p>
 <h2>dotnet watch run</h2>
 <p>Righto, here's the auto reloading for dotnet core! :-)</p>
 <p>Open the <code>.csproj</code> file and add the following reference:</p>
-<p><DotNetCliToolReference Include="Microsoft.DotNet.Watcher.Tools" Version="2.0.0" /></p>
+<pre tabindex="0" class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>DotNetCliToolReference</span> <span class="token attr-name">Include</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.DotNet.Watcher.Tools<span class="token punctuation">"</span></span> <span class="token attr-name">Version</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2.0.0<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
 <p>Restore the packages using:</p>
-<p>dotnet restore</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell">dotnet restore</code></pre>
 <p>You now have access to the watching features when you start the project with the following command:</p>
-<p>dotnet watch run</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell">dotnet <span class="token function">watch</span> run</code></pre>
 <p>Wew, have some fun with this one, it's all you need to get a boilerplate project set up with angular and aspnet core while still maintaining the best of both during development.</p>
 
     <div class="tags">
@@ -184,9 +196,9 @@ this.result = &lt;any[]&gt;data;
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

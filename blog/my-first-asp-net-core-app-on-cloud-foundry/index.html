@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2016-03-30 </div>
@@ -36,7 +39,6 @@
 <p>There must still be something I'm forgetting or doing different from what is expected, but it won't work if I stick the buildpack in the manifest. If anyone knows why, please enlighten me :-)</p>
 <h2>Pushing the wrong things</h2>
 <p>When I first pushed I noticed it was uploading ~8200 files. That can't be right. I forgot to add a <code>.cfignore</code> file to exclude things like my <code>node_modules</code> folder. It works just like a .gitignore file and so I copy-pasted my .gitignore file to a new <code>.cfignore</code> file and tried again. I was down to 24 files now.</p>
-<p><img src="http://s.pikabu.ru/post_img/2013/08/02/6/1375430904_1823370079.gif" alt="Pusing the wrong things"></p>
 <p>The <code>.cfignore</code> file is an important one because uploading the installed packages resulted in all sorts of failures. My new rule of thumb is to only upload files that I would commit, nothing else, the platform will handle it.</p>
 <h2>Setting up the host</h2>
 <p>This last step took me the longest because the platform only told me that health checks were failing when the app was starting up. Documentation pointed me in the direction of the port being set dynamically.</p>
@@ -44,7 +46,7 @@
 <p>Cloud Foundry will expose a port for you and the number can be found in the <code>PORT</code> environment variable. You also need to set the IP to 0.0.0.0 since no actual binding is required (CF will take care of it for you). So the url that app is running on becomes: <code>http://0.0.0.0:$PORT</code>.</p>
 <p>The final piece is setting up the command to start the app. Since you can no longer use the <code>web</code> command name from the <code>project.json</code> file, we need to call the Kestrel server directly (which is what the command in your <code>project.json</code> is doing) so the command we give to the platform becomes <code>dnx Microsoft.AspNet.Server.Kestrel server.urls=http://0.0.0.0:$PORT</code>.</p>
 <p>Having done all that should get you up and running with your ASP.NET 5/Core on Cloud Foundry.</p>
-<h6>TL;DR:</h6>
+<h2>TL;DR:</h2>
 <ul>
 <li>Use the correct buildpack.
 <ul>
@@ -78,9 +80,9 @@
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2025-12-11 </div>
@@ -33,7 +36,7 @@ I had set up a new Python <a href="https://fastapi.tiangolo.com/">FastAPI</a> pr
 Then copying my files and syncing the dependencies.</p>
 <p>I then proceeded to use the regular FastAPI commands for the final <code>CMD</code> instruction to run the project when the container is started but no dice, it kept saying that <code>fastapi</code> was not a thing you can run. The key is to also invoke <code>uv</code> in the startup process since <code>uv</code> is managing the environment that has all the dependencies.</p>
 <p>Here's the full <code>Dockerfile</code> I ended up with.</p>
-<pre class="language-docker"><code class="language-docker"><span class="token instruction"><span class="token keyword">FROM</span> debian:trixie-slim</span>
+<pre tabindex="0" class="language-docker"><code class="language-docker"><span class="token instruction"><span class="token keyword">FROM</span> debian:trixie-slim</span>
 
 <span class="token instruction"><span class="token keyword">COPY</span> <span class="token options"><span class="token property">--from</span><span class="token punctuation">=</span><span class="token string">ghcr.io/astral-sh/uv:0.11.2</span></span> /uv /uvx /bin/</span>
 
@@ -65,9 +68,9 @@ Then copying my files and syncing the dependencies.</p>
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

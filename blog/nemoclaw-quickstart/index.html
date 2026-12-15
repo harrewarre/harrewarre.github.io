@@ -9,37 +9,40 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2026-03-29 </div>
     <h1>NemoClaw quickstart</h1>
 <p>Here's are quick and simple guide to setting up and using NemoClaw with some things I learned while setting up NemoClaw for myself.</p>
 <ol>
-<li>Follow instructions as found on the NemoClaw <a href="https://www.nvidia.com/en-us/ai/nemoclaw/">getting started</a> page.<pre class="language-shell"><code class="language-shell"><span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://www.nvidia.com/nemoclaw.sh <span class="token operator">|</span> <span class="token function">bash</span></code></pre>
+<li>Follow instructions as found on the NemoClaw <a href="https://www.nvidia.com/en-us/ai/nemoclaw/">getting started</a> page.<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://www.nvidia.com/nemoclaw.sh <span class="token operator">|</span> <span class="token function">bash</span></code></pre>
 After the installer complets you can onboard models.</li>
 <li>The installer also gave me an HTTP endpoint I could use to access the OpenClaw UI, this makes chatting easier.</li>
-<li>Open another terminal and run:<pre class="language-shell"><code class="language-shell">openshell term</code></pre>
+<li>Open another terminal and run:<pre tabindex="0" class="language-shell"><code class="language-shell">openshell term</code></pre>
 This will let you manage things like the OpenShell proxy allowlist. By default OpenClaw cannot reach the outside world.</li>
 <li>As you set up skills and other interactions, keep checking the proxy allowlist and allow the appropriate things for the agent to function.</li>
 </ol>
 <h2>In practice</h2>
 <p>My &quot;Claw&quot; (?) is set up with the Claude API. The token I created can spend a maximum of 25 dollars to make sure that I don't burn a large hole in my creditcard. I might give it access to more spending when I feel comfortable with the way it will operate without my constant supervision.</p>
 <p>My first attempts using self-hosted models on my gaming rig all failed because an RTX3070 lacks the required VRAM to host models that can properly deal with all the tool calling that happens when you interact with OpenClaw.</p>
-<p><img src="claw.jpeg" alt="Claw"></p>
+<p><img src="claw.jpeg" alt="A big red lobster claw"></p>
 <p>After some simple experiments like a weather report and setting up its personality I hooked it up to my Home Assistant.
 I added another user to my HA instance and put it in the <code>system-read-only</code> group (again, for my own safety haha). After giving the long-lived token and host address it loaded all the entities and gave me a nice overview of the people and their presence, status of my air-condition systems, power consumption <strong>and that I left my 3D printer on without an active print</strong>! First success in the bag.</p>
 <p>While chatting through the UI works fine, I really want a simpler way of accessing my LLM powered assistant.
@@ -63,9 +66,9 @@ There will be use-cases where it will make sense to give it more control but for
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

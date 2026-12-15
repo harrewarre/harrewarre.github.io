@@ -9,47 +9,53 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2015-04-26 </div>
     <h1>Overwriting a function in Javascript</h1>
 <p>A quick little post about overwriting a function in Javascript.</p>
 <p>Take the following piece of code:</p>
-<p>function Thing() {
-this.Load = function () {
-// Do stuff some specific way.
-};
-};</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">Thing</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function-variable function">Load</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// Do stuff some specific way.</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 <p>When we want to creat a new Thing we do:</p>
-<p>var newThing = new Thing();</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> newThing <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Thing</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>Easy enough. But what if we have a corner case where the Thing needs to load data in another specific way?</p>
-<p>var newThing = new Thing();</p>
-<p>newThing.Load = function () {
-// Other specific doingstuff code.
-};</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> newThing <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Thing</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+newThing<span class="token punctuation">.</span><span class="token function-variable function">Load</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// Other specific doingstuff code.</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 <p>At first this might seem to be the right way to do it. There is a catch though, this code will not change a thing to the Thing object! The constructor of the Thing object adds the original Load function <strong>after</strong> we added our new Load funtion on the Thing. The constructor is overwriting our new function that was supposed to overwrite the original function.</p>
 <p>So now what? Well, to get around this we need to redefine the constructor. Here is the code:</p>
-<p>var OtherKindOfThing = function() {
-Thing.apply(this, arguments);</p>
-<p>this.Load = function () {
-// Other specific doingstuff code.
-};
-};</p>
-<p>var newThing = new OtherKindOfThing();</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> <span class="token function-variable function">OtherKindOfThing</span> <span class="token operator">=</span> <span class="token keyword">function</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">Thing</span><span class="token punctuation">.</span><span class="token function">apply</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">,</span> arguments<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function-variable function">Load</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// Other specific doingstuff code.</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">var</span> newThing <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">OtherKindOfThing</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>This is what is going on. First we create a new constructor function (the example has no arguments, but don't forget those when you apply this pattern!). Inside our new constructor we run the old constructor against our current context (this) with our existing arguments (you could replace the arguments object with actual arguments if you wanted to pass in other arguments or whatever).</p>
 <p>Now that we are scoped to the constructor of our alternative Thing, we can safely overwrite the Load function. Create the Thing using the new constructor function and you're all set!</p>
 
@@ -62,9 +68,9 @@ Thing.apply(this, arguments);</p>
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

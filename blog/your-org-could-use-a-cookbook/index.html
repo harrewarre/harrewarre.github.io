@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2024-08-29 </div>
@@ -30,7 +33,7 @@
 <p>That is... if you don't have one yet of course.</p>
 <p>A self-service effort is not complete without proper documentation. You could store that inside the repository with the code that makes up the service, but that could make it harder to find. And what if you have a bunch of services that all have their own docs? It'll be completely scattered. To make knowledge easily find-able, and even searchable, a central knowledge base is the solution. In other words... a cookbook!</p>
 <!-- more -->
-<p><img src="bork-bork-bork.png" alt="Bork bork bork"></p>
+<p><img src="bork-bork-bork.png" alt="The Swedish Chef from The Muppets with a cleaver, a wooden spoon and a chicken in a pan. Bork bork bork!"></p>
 <h2>Everyone's cookbook</h2>
 <p>A cookbook is only really worth something if it contains recipes. So instead of a single person writing this entire cookbook, anyone with a good contribution should be able to add it to the cookbook. Storing everything in a code repository using git is the most obvious way but that will raise the bar a little bit for non-technical staff.</p>
 <p>From my own experience, these cookbooks generally start out as engineering documentation but product management and design definitely have a place in a cookbook as well!</p>
@@ -80,9 +83,9 @@
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

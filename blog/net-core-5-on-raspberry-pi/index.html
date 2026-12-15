@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2021-01-10 </div>
@@ -30,47 +33,49 @@
 <p>Here's a quick get-up-and-go style post on how to get dotnet core 5 usable on a Raspberry Pi (a R-Pi 3 Model B in my case).</p>
 <p>We're doing all this over SSH because my goal was to run a small webapp on the Pi which is located in a cupboard somewhere in my house without a keyboard and mouse attached to it 😁
 So, after you've connected to the Pi over SSH, the first step is to install the dotnet core SDK.</p>
-<p>You can find all the dotnet binaries <a href="https://dotnet.microsoft.com/download/dotnet/5.0">here</a> and the one we'll need for this is the Linux ARM64 version. Grab the download link you get from the site and run <code>wget</code> to download the file to your downloads directory.</p>
-<p>cd ~
-mkdir downloads
-cd downloads
-wget <the dotnet SDK download link></p>
+<p>You can find all the binaries on <a href="https://dotnet.microsoft.com/download/dotnet/5.0">the dotnet download page</a> and the one we'll need for this is the Linux ARM64 version. Grab the download link you get from the site and run <code>wget</code> to download the file to your downloads directory.</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"> <span class="token builtin class-name">cd</span> ~
+ <span class="token function">mkdir</span> downloads
+ <span class="token builtin class-name">cd</span> downloads
+ <span class="token function">wget</span> <span class="token operator">&lt;</span>the dotnet SDK download link<span class="token operator">></span></code></pre>
 <p>Now that you have the file (name something like <code>dotnet-sdk-5.0.101-linux-arm.tar.gz</code>) you can extract it to some location you can easily find later. I've extract mine to <code>/usr/bin/dotnet</code>.</p>
-<p><code>sudo tar zxf dotnet-sdk-5.0.101-linux-arm.tar.gz -C /usr/bin/dotnet</code></p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token function">sudo</span> <span class="token function">tar</span> zxf dotnet-sdk-5.0.101-linux-arm.tar.gz <span class="token parameter variable">-C</span> /usr/bin/dotnet</code></pre>
 <p>(versions might have changed by now)</p>
 <p>Now that the SDK is installed we can start using it but it's not part of the systems <code>PATH</code> yet so for ease of use can add it to the end of <code>.bashrc</code> so that the <code>dotnet</code> command is available everywhere.
 Open your <code>.bashrc</code> file in a text editor, add the following lines to the end of it and save it.</p>
-<p>export DOTNET_ROOT=/usr/bin/dotnet
-export PATH=$PATH:/usr/bin/dotnet</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token builtin class-name">export</span> <span class="token assign-left variable">DOTNET_ROOT</span><span class="token operator">=</span>/usr/bin/dotnet
+<span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">PATH</span></span><span class="token operator">=</span><span class="token environment constant">$PATH</span>:/usr/bin/dotnet</code></pre>
 <p>The first one is needed to tell apps that are started from the command line where dotnet lives, the second adds the dotnet command to our PATH so we can call it from anywhere.</p>
 <p>If you now run <code>dotnet --version</code> you should see something like this:</p>
-<p>pi@raspberrypi:~ $ dotnet --version
-5.0.101</p>
+<pre tabindex="0" class="language-plaintext"><code class="language-plaintext">pi@raspberrypi:~ $ dotnet --version
+5.0.101</code></pre>
 <p>An additional tool you might want to install is <a href="https://docs.microsoft.com/en-us/aspnet/core/client-side/libman/libman-cli?view=aspnetcore-5.0">LibMan</a>, which can help you install javascript dependencies without relying on NPM.
 To make sure LibMan works anywhere, we add it to <code>.bashrc</code> in the same way as the dotnet itself:</p>
 <p>First install LibMan using the following command (full instructions are at the link above)</p>
-<p>dotnet tool install -g Microsoft.Web.LibraryManager.Cli</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell">dotnet tool <span class="token function">install</span> <span class="token parameter variable">-g</span> Microsoft.Web.LibraryManager.Cli</code></pre>
 <p>This will install additional tooling for dotnet into your home directory in a directory called <code>.dotnet/tools</code>. AFter the install completes, add the following to the end of your <code>.bashrc</code> to have the command available to you anywhere.</p>
-<p>export PATH=$PATH:/home/pi/.dotnet/tools</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">PATH</span></span><span class="token operator">=</span><span class="token environment constant">$PATH</span>:/home/pi/.dotnet/tools</code></pre>
 <p>The only reason I wanted this was to <strong>not</strong> install Node/NPM but still be able to pull in client-side packages such as <a href="https://docs.microsoft.com/en-us/aspnet/signalr/overview/getting-started/introduction-to-signalr">SignalR</a></p>
 <p>Having all this done you are now free to code and run dotnet apps on your Raspberry Pi.</p>
 <h2>Hosting a webapp</h2>
-<p>Here's another handy thing to keep around. Since I had built a small web app (to monitor the power usage of my household - code <a href="https://github.com/harrewarre/powman">here</a>) I also wanted it running forever on my Pi without me having to think about managing it. To monitor and manage our app we can use <code>systemd</code>. Systemd is the thing that starts all other things when the Pi is booting up and we can add an app to its configuration that we want running at start-up.</p>
+<p>Here's another handy thing to keep around. Since I had built a small web app (to monitor the power usage of my household - <a href="https://github.com/harrewarre/powman">code on Github</a>) I also wanted it running forever on my Pi without me having to think about managing it. To monitor and manage our app we can use <code>systemd</code>. Systemd is the thing that starts all other things when the Pi is booting up and we can add an app to its configuration that we want running at start-up.</p>
 <p>To create a new service that runs on start-up we need to create a new <code>.service</code> file. So go ahead and create a new file <code>&lt;your app name&gt;.service</code> (I'll use the one I created for myself as an example here)</p>
-<p>[Unit]
-Description=Powman power usage app
-After=network.target</p>
-<p>[Service]
-ExecStart=/usr/bin/powman/powman
-WorkingDirectory=/usr/powman
-StandardOutput=inherit
-StandardError=inherit
-Restart=always
-User=pi
-RestartSec=15
-Environment=DOTNET_ROOT=/usr/bin/dotnet</p>
-<p>[Install]
-WantedBy=multi-user.target</p>
+<pre tabindex="0" class="language-ini"><code class="language-ini"><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Unit</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">Description</span><span class="token punctuation">=</span><span class="token value attr-value">Powman power usage app</span>
+<span class="token key attr-name">After</span><span class="token punctuation">=</span><span class="token value attr-value">network.target</span>
+
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Service</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">ExecStart</span><span class="token punctuation">=</span><span class="token value attr-value">/usr/bin/powman/powman</span>
+<span class="token key attr-name">WorkingDirectory</span><span class="token punctuation">=</span><span class="token value attr-value">/usr/powman</span>
+<span class="token key attr-name">StandardOutput</span><span class="token punctuation">=</span><span class="token value attr-value">inherit</span>
+<span class="token key attr-name">StandardError</span><span class="token punctuation">=</span><span class="token value attr-value">inherit</span>
+<span class="token key attr-name">Restart</span><span class="token punctuation">=</span><span class="token value attr-value">always</span>
+<span class="token key attr-name">User</span><span class="token punctuation">=</span><span class="token value attr-value">pi</span>
+<span class="token key attr-name">RestartSec</span><span class="token punctuation">=</span><span class="token value attr-value">15</span>
+<span class="token key attr-name">Environment</span><span class="token punctuation">=</span><span class="token value attr-value">DOTNET_ROOT=/usr/bin/dotnet</span>
+
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">Install</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">WantedBy</span><span class="token punctuation">=</span><span class="token value attr-value">multi-user.target</span></code></pre>
 <p>Here's the breakdown of the most important things in the file:</p>
 <ul>
 <li><strong>After</strong> tells systemd that our app can only start after the network stack has been started (we're starting a webapp so we need networking to be ready).</li>
@@ -80,22 +85,23 @@ WantedBy=multi-user.target</p>
 </ul>
 <p>After creating the service file we can go ahead and install it. First move the file to the systemd system folder which can be found here <code>/etc/systemd/system</code>.
 First step is to enable the service (use the same name you gave it when creating it, but without the <code>.service</code> part):</p>
-<p>sudo systemctl enable <your app name></p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token function">sudo</span> systemctl <span class="token builtin class-name">enable</span> <span class="token operator">&lt;</span>your app name<span class="token operator">></span></code></pre>
 <p>Next step is to actually start the service:</p>
-<p>sudo systemctl start <your app name></p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token function">sudo</span> systemctl start <span class="token operator">&lt;</span>your app name<span class="token operator">></span></code></pre>
 <p>To see if everything has gone to plan, check the status of the service:</p>
-<p>sudo systemctl status powman</p>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token function">sudo</span> systemctl status powman</code></pre>
 <p>Which will give you something that looks like this (I used my app here as an example):</p>
-<p>● powman.service - Powman power usage app
+<pre tabindex="0" class="language-plaintext"><code class="language-plaintext">● powman.service - Powman power usage app
 Loaded: loaded (/etc/systemd/system/powman.service; enabled; vendor preset: enabled)
 Active: active (running) since Sat 2021-01-09 17:25:34 CET; 21h ago
 Main PID: 23649 (powman)
-Tasks: 19 (limit: 2063)
+    Tasks: 19 (limit: 2063)
 CGroup: /system.slice/powman.service
-└─23649 /usr/powman/powman</p>
-<p>Jan 09 17:25:34 raspberrypi systemd[1]: Started Powman power usage app.
+        └─23649 /usr/powman/powman
+
+Jan 09 17:25:34 raspberrypi systemd[1]: Started Powman power usage app.
 Jan 09 17:25:36 raspberrypi powman[23649]: info: Microsoft.Hosting.Lifetime[0]
-Jan 09 17:25:36 raspberrypi powman[23649]:       Now listening on: http://0.0.0.0:5100</p>
+Jan 09 17:25:36 raspberrypi powman[23649]:       Now listening on: http://0.0.0.0:5100</code></pre>
 <p>If your Pi now power cycles or something else goes wrong and everything restarts the app will automatically start again without any manual steps.</p>
 <p>Now you're all set to start developing, building and hosting small stuff on a Raspberry Pi, keep in mind that a Pi has limited resources so things like live-rebuilding on code changes and publishing aren't exactly quick 😉</p>
 
@@ -110,9 +116,9 @@ Jan 09 17:25:36 raspberrypi powman[23649]:       Now listening on: http://0.0.0.
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

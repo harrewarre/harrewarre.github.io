@@ -9,99 +9,111 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2017-07-31 </div>
     <h1>Uploading files - a simple approach</h1>
 <p>Here's a nice way of getting images to your server using a little bit of Javascript and HTML. We'll be using the <code>FileReader</code> API that comes with
-Javascript and is supported in <a href="http://caniuse.com/#search=filereader">all</a> major browsers.</p>
+Javascript and is supported in <a href="http://caniuse.com/#search=filereader">all major browsers</a>.</p>
 <p>For this example we'll need some HTML from which we can select files and show a preview:</p>
-<p><div>
-<input id="fileInput" type="file" />
-<button id="clearFile">Clear</button>
-<button id="uploadFile">Upload</button>
-</div>
-<div>
-<label>Preview</label>
-<div>
-<img id="preview" />
-</div>
-</div></p>
+<pre tabindex="0" class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>fileInput<span class="token punctuation">"</span></span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>file<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>clearFile<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Clear<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>uploadFile<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Upload<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>Preview<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>preview<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
 <p>We have an <code>input</code> element set to <code>type=&quot;file&quot;</code> to select the file(s) we want to upload. Two <code>button</code>s for submitting and clearing our inputs and an <code>img</code> where we can show a preview.
 This demo only depends on jQuery, which is only used to make performing a POST to the webserver so much simpler. Feel free to substitute that with whatever you like best.</p>
 <p>The webserver that will receive the image is ASP.NET but it should work on any other platform/server you want to use.</p>
 <p>I've created a file called <code>app.js</code> and referenced it just before the closing <code>body</code> tag on my page. It contains a self-executing piece of code that wires up our HTML.</p>
-<p>(function ($) {
-var self = this;</p>
-<p>// Code will go here.
-})($);</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript"><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">$</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+	<span class="token keyword">var</span> self <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">;</span>
+
+	<span class="token comment">// Code will go here.</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">(</span>$<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>It takes in jQuery (<code>$</code>), but as mentioned, feel free to substitute that with something else, it is only used for a POST to the server.</p>
 <p>Let's get some of the boilerplate stuff out of the way first.</p>
-<p>self.fileInput = document.getElementById(&quot;fileInput&quot;);
-self.upload = document.getElementById(&quot;uploadFile&quot;);
-self.clear = document.getElementById(&quot;clearFile&quot;);
-self.preview = document.getElementById(&quot;preview&quot;);</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript">self<span class="token punctuation">.</span>fileInput <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"fileInput"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+self<span class="token punctuation">.</span>upload <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"uploadFile"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+self<span class="token punctuation">.</span>clear <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"clearFile"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+self<span class="token punctuation">.</span>preview <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"preview"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>Grab the elements that we need for any functionality and wire them up.</p>
-<p>self.upload.addEventListener(&quot;click&quot;, function () {
-if (self.fileInput.length === 0) {
-alert(&quot;No file to preview!&quot;);
-return;
-}</p>
-<p>var selectedFile = self.fileInput.files[0];
-self.getFile(selectedFile, function (fileData) {
-var uplReq = $.post(&quot;/api/upload&quot;, { name: fileData.name, base64String: self.getBase64String(fileData.dataUrl) });
-uplReq.done(function () {
-alert(&quot;File uploaded&quot;);
-});
-});
-});</p>
-<p>self.fileInput.addEventListener(&quot;change&quot;, (event) =&gt; {</p>
-<p>if (self.fileInput.length === 0) {
-alert(&quot;No file to preview!&quot;);
-return;
-}</p>
-<p>var selectedFile = self.fileInput.files[0];</p>
-<p>self.getFile(selectedFile, function (fileData) {
-self.preview.src = fileData.dataUrl;
-});
-});</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript">self<span class="token punctuation">.</span>upload<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>self<span class="token punctuation">.</span>fileInput<span class="token punctuation">.</span>length <span class="token operator">===</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">alert</span><span class="token punctuation">(</span><span class="token string">"No file to preview!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">var</span> selectedFile <span class="token operator">=</span> self<span class="token punctuation">.</span>fileInput<span class="token punctuation">.</span>files<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    self<span class="token punctuation">.</span><span class="token function">getFile</span><span class="token punctuation">(</span>selectedFile<span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">fileData</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> uplReq <span class="token operator">=</span> $<span class="token punctuation">.</span><span class="token function">post</span><span class="token punctuation">(</span><span class="token string">"/api/upload"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">name</span><span class="token operator">:</span> fileData<span class="token punctuation">.</span>name<span class="token punctuation">,</span> <span class="token literal-property property">base64String</span><span class="token operator">:</span> self<span class="token punctuation">.</span><span class="token function">getBase64String</span><span class="token punctuation">(</span>fileData<span class="token punctuation">.</span>dataUrl<span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        uplReq<span class="token punctuation">.</span><span class="token function">done</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">alert</span><span class="token punctuation">(</span><span class="token string">"File uploaded"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+self<span class="token punctuation">.</span>fileInput<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"change"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>self<span class="token punctuation">.</span>fileInput<span class="token punctuation">.</span>length <span class="token operator">===</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">alert</span><span class="token punctuation">(</span><span class="token string">"No file to preview!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">var</span> selectedFile <span class="token operator">=</span> self<span class="token punctuation">.</span>fileInput<span class="token punctuation">.</span>files<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    self<span class="token punctuation">.</span><span class="token function">getFile</span><span class="token punctuation">(</span>selectedFile<span class="token punctuation">,</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">fileData</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        self<span class="token punctuation">.</span>preview<span class="token punctuation">.</span>src <span class="token operator">=</span> fileData<span class="token punctuation">.</span>dataUrl<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>Wire up the Clear and Submit buttons.</p>
 <p>Here's the first little piece of utility we need:</p>
-<p>self.getBase64String = function (dataUrl) {
-return dataUrl.substr(dataUrl.indexOf(&quot;,&quot;) + 1);
-};</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript">self<span class="token punctuation">.</span><span class="token function-variable function">getBase64String</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">dataUrl</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> dataUrl<span class="token punctuation">.</span><span class="token function">substr</span><span class="token punctuation">(</span>dataUrl<span class="token punctuation">.</span><span class="token function">indexOf</span><span class="token punctuation">(</span><span class="token string">","</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 <p>This little function reads a data URL and returns only the data part of it. To get a better understanding of it, here's an example. Here is the data URL for a PNG image (I've snipped of really long and boring part of the URL). The browser can read these URLs and, in the case of images even display them in an <code>img</code> element.</p>
-<p><img id="preview" src="data:image/png;base64,iVBORw0KGgogbPG ... snip ... 5pTJUORK5CYII="></p>
+<pre tabindex="0" class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>preview<span class="token punctuation">"</span></span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>data:image/png;base64,iVBORw0KGgogbPG ... snip ... 5pTJUORK5CYII=<span class="token punctuation">"</span></span><span class="token punctuation">></span></span></code></pre>
 <p>We only want to send the data part of the URL to the server so we find the <code>,</code> in the data URL that seperates the metadata and the actual data and are left with the long string representation of the image. In the code above, we also wired up the <code>change</code> event on the file input
 to respond the a file being selected. When the user selects a file we want to show a preview, to do so, we need the a <code>FileReader</code> to grab the file contents and give them to us for further processing.</p>
 <p>In the piece of code that wires up the <code>change</code> event on the file input, we call a function <code>getFile</code>, here, the meat of it:</p>
-<p>self.getFile = function (file, onFileLoaded) {
-var result = {
-name: file.name,
-dataUrl: &quot;&quot;
-};</p>
-<p>var reader = new FileReader();
-reader.onload = function (event) {
-var url = event.target.result;
-result.dataUrl = url;</p>
-<p>onFileLoaded(result);
-};</p>
-<p>reader.readAsDataURL(file);
-};</p>
+<pre tabindex="0" class="language-javascript"><code class="language-javascript">self<span class="token punctuation">.</span><span class="token function-variable function">getFile</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">file<span class="token punctuation">,</span> onFileLoaded</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">var</span> result <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token literal-property property">name</span><span class="token operator">:</span> file<span class="token punctuation">.</span>name<span class="token punctuation">,</span>
+        <span class="token literal-property property">dataUrl</span><span class="token operator">:</span> <span class="token string">""</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">var</span> reader <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">FileReader</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    reader<span class="token punctuation">.</span><span class="token function-variable function">onload</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> url <span class="token operator">=</span> event<span class="token punctuation">.</span>target<span class="token punctuation">.</span>result<span class="token punctuation">;</span>
+        result<span class="token punctuation">.</span>dataUrl <span class="token operator">=</span> url<span class="token punctuation">;</span>
+
+        <span class="token function">onFileLoaded</span><span class="token punctuation">(</span>result<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    reader<span class="token punctuation">.</span><span class="token function">readAsDataURL</span><span class="token punctuation">(</span>file<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 <p>It's the piece of code we're after to grab a preview and the data we want to send to the server. So when the user selects a file, the <code>change</code> event will fire and when everthing checks out, we end up in the <code>getFile</code> function.
 Frist we prepare the return value that will contain the name of the uploaded file and it's data URL. Because the <code>FileReader</code> is event driven, we have to wait for the <code>onload</code> event to fire and call back into our code.</p>
 <p>After the <code>onload</code> is hooked up we can tell the <code>FileReader</code> to get to work by calling the <code>readAsDataURL</code> function on it, passing in the file from the fileinput. When the browser finishes loading the file,
@@ -126,9 +138,9 @@ server where you process it, never trust user input.</p>
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

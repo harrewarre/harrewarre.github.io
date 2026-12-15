@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2019-01-10 </div>
@@ -32,68 +35,73 @@
 <p>For C# that means we can use the static methods on the <code>Console</code> to write our logs. Couldn't be easier. But... now our code is littered with these <code>Console.Write...</code> lines all over the place!</p>
 <p>Ok, easy, wrap it up in a simple class with an interface and inject it. That's a better solution for sure, but .NET provides an easy to use, injectable <code>ILogger</code> we can take advantage of. Let's see how we can set it up for console logging and use it in our apps we want to run on Cloud Foundry.</p>
 <p>The <code>ILogger</code> mentioned earlier can be configured in the same way the configuration is handled. In the <code>Main</code> method, were the host is built, we can call the <code>.ConfigureLogging(...)</code> method and get access to logging bits.</p>
-<p>public static void Main(string[] args)
-{
-CreateWebHostBuilder(args).Build().Run();
-}</p>
-<p>public static IWebHostBuilder CreateWebHostBuilder(string[] args) =&gt;
-WebHost.CreateDefaultBuilder(args)
-.ConfigureLogging((logging) =&gt; {
--- [access logging here! --
-})
-.UseStartup<Startup>();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Main</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> args<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token function">CreateWebHostBuilder</span><span class="token punctuation">(</span>args<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Build</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Run</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name">IWebHostBuilder</span> <span class="token function">CreateWebHostBuilder</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> args<span class="token punctuation">)</span> <span class="token operator">=></span>
+    WebHost<span class="token punctuation">.</span><span class="token function">CreateDefaultBuilder</span><span class="token punctuation">(</span>args<span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token function">ConfigureLogging</span><span class="token punctuation">(</span><span class="token punctuation">(</span>logging<span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+            <span class="token operator">--</span> <span class="token punctuation">[</span>access logging here<span class="token operator">!</span> <span class="token operator">--</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span>
+        <span class="token punctuation">.</span><span class="token generic-method"><span class="token function">UseStartup</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>Startup<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>Because we only want to log to the console, we start with removing any default (Console, Debug and EventSource) that might be present:</p>
-<p>logging.ClearProviders();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">logging<span class="token punctuation">.</span><span class="token function">ClearProviders</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>And we add the console provider:</p>
-<p>logging.AddConsole();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">logging<span class="token punctuation">.</span><span class="token function">AddConsole</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>This setup will make the <code>ILogger</code> instance log only to the console. Using <code>ILogger</code> is just like using a regular service. It's already present in the services collection and can be injected without further configuration. Here's an example with the <code>ValuesController</code> from an untouched .NET Core WebAPI project:</p>
-<p>[Route(&quot;api/[controller]&quot;)]
-[ApiController]
-public class ValuesController : ControllerBase
-{
-private readonly ILogger<ValuesController> _logger;</p>
-<p>public ValuesController(ILogger<ValuesController> logger)
-{
-_logger = logger;
-}</p>
-<p>// GET api/values
-[HttpGet]
-public ActionResult&lt;IEnumerable<string>&gt; Get()
-{
-_logger.LogTrace(&quot;--- trace&quot;);
-_logger.LogDebug(&quot;--- debug&quot;);
-_logger.LogInformation(&quot;--- info&quot;);
-_logger.LogWarning(&quot;--- warning&quot;);
-_logger.LogError(&quot;--- error&quot;);
-_logger.LogCritical(&quot;--- critical&quot;);</p>
-<p>return new string[] { &quot;value1&quot;, &quot;value2&quot; };
-}</p>
-<p>...
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Route</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"api/[controller]"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">ApiController</span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">ValuesController</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">ControllerBase</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">ILogger<span class="token punctuation">&lt;</span>ValuesController<span class="token punctuation">></span></span> _logger<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">ValuesController</span><span class="token punctuation">(</span><span class="token class-name">ILogger<span class="token punctuation">&lt;</span>ValuesController<span class="token punctuation">></span></span> logger<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _logger <span class="token operator">=</span> logger<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// GET api/values</span>
+    <span class="token punctuation">[</span>HttpGet<span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name">ActionResult<span class="token punctuation">&lt;</span>IEnumerable<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">></span><span class="token punctuation">></span></span> <span class="token function">Get</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _logger<span class="token punctuation">.</span><span class="token function">LogTrace</span><span class="token punctuation">(</span><span class="token string">"--- trace"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        _logger<span class="token punctuation">.</span><span class="token function">LogDebug</span><span class="token punctuation">(</span><span class="token string">"--- debug"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        _logger<span class="token punctuation">.</span><span class="token function">LogInformation</span><span class="token punctuation">(</span><span class="token string">"--- info"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        _logger<span class="token punctuation">.</span><span class="token function">LogWarning</span><span class="token punctuation">(</span><span class="token string">"--- warning"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        _logger<span class="token punctuation">.</span><span class="token function">LogError</span><span class="token punctuation">(</span><span class="token string">"--- error"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        _logger<span class="token punctuation">.</span><span class="token function">LogCritical</span><span class="token punctuation">(</span><span class="token string">"--- critical"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> <span class="token punctuation">{</span> <span class="token string">"value1"</span><span class="token punctuation">,</span> <span class="token string">"value2"</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token range operator">..</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span></code></pre>
 <p>Running this locally and calling the <code>/api/values</code> endpoint will show the following (and a whole lot more) output:</p>
-<p>trce: app.Controllers.ValuesController[0]
---- trace
+<pre tabindex="0" class="language-plaintext"><code class="language-plaintext">trce: app.Controllers.ValuesController[0]
+    --- trace
 dbug: app.Controllers.ValuesController[0]
---- debug
+    --- debug
 info: app.Controllers.ValuesController[0]
---- info
+    --- info
 warn: app.Controllers.ValuesController[0]
---- warning
+    --- warning
 fail: app.Controllers.ValuesController[0]
---- error
+    --- error
 crit: app.Controllers.ValuesController[0]
---- critical</p>
+    --- critical</code></pre>
 <p>Keep in mind that to see ALL the output, you need to tell the logger to do so in <code>appsettings.*.json</code> by setting the desired log level! (You might want to keep it at Information, or even Warning)</p>
-<p>{
-&quot;Logging&quot;: {
-&quot;LogLevel&quot;: {
-&quot;Default&quot;: &quot;Trace&quot;
-}
-}
-}</p>
-<p>The built-in logger uses a type (in this case <code>ValuesController</code>) as the category as seen in the output. For more options and features you can check to full documentation to for logging in aspnet core <a href="https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.2">here</a>.</p>
+<pre tabindex="0" class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"Logging"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">"LogLevel"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+            <span class="token property">"Default"</span><span class="token operator">:</span> <span class="token string">"Trace"</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>The built-in logger uses a type (in this case <code>ValuesController</code>) as the category as seen in the output. For more options and features you can check the <a href="https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.2">full documentation for logging in aspnet core</a>.</p>
 <p>When you <code>cf push</code> this to Cloud Foundry and call the same endpoint you'll see something like this:</p>
-<p>2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT trce: app.Controllers.ValuesController[0]
+<pre tabindex="0" class="language-plaintext"><code class="language-plaintext">2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT trce: app.Controllers.ValuesController[0]
 2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT       --- trace
 2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT dbug: app.Controllers.ValuesController[0]
 2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT       --- debug
@@ -104,7 +112,7 @@ crit: app.Controllers.ValuesController[0]
 2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT fail: app.Controllers.ValuesController[0]
 2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT       --- error
 2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT crit: app.Controllers.ValuesController[0]
-2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT       --- critical</p>
+2019-01-10T11:43:19.35+0100 [APP/PROC/WEB/0] OUT       --- critical</code></pre>
 <p>So now you are all set up with proper logging in ASP.NET Core (2.2) that complies with the requirements set by the Cloud Foundry platform.</p>
 
     <div class="tags">
@@ -122,9 +130,9 @@ crit: app.Controllers.ValuesController[0]
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

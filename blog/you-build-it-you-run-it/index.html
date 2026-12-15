@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2024-09-13 </div>
@@ -30,7 +33,7 @@
 <p>&quot;You build it, you run it&quot;, easy to say, but, depending on your developer experience and platform capability... not at all easy.
 What am I expected to &quot;build&quot; and what should I &quot;run&quot;? Let's take a look.</p>
 <p>Let's start with this overview that I show teams I engage with during their onboarding and where their responsibilities begin and what not to worry about (but can still affect them of course).</p>
-<p><img src="value-line.png" alt="The value line"></p>
+<p><img src="value-line.png" alt="Who manages what. Traditional IT: you manage everything from compute up to applications. IaaS: compute, networking, storage and virtualization are managed for you. PaaS: you only manage data and applications."></p>
 <p>So you're a new team with a great idea, and you get the green light from management to start building.
 In the traditional world you would need to take care of many things. Many of those things will contribute nothing to the actual value you are trying to create.</p>
 <p>Imagine having to set up a server, from scratch, operating system, networks, security, runtimes, the whole lot of it. It might work with the right people and context, but if you mix in an IT department that governs the hardware and connections etc... you'll be in for a tough time.
@@ -44,7 +47,7 @@ What do admins want? Stable systems. What do developers want? Ship features. The
 <p>Let's move up another layer, containers! Now we're moving in the right direction. There's no more &quot;machine&quot; to speak of, and we're shipping neatly packaged software components that run on some kind of shared foundation that doesn't really care what's inside the container.
 The team is managing a lot less by this point. Looking at the first image, we're in a sort of gray area between runtimes and middlewares.</p>
 <p>We're now at a level where it is becoming quite manageable but if your team is also running their own databases and what not with backups and patches and maintenance it can still be quite a bit of work.</p>
-<p><img src="docker-meme.jpg" alt="Docker meme"></p>
+<p><img src="docker-meme.jpg" alt="Three-panel meme: &quot;It works on my machine&quot;, &quot;Then we'll ship your machine&quot;, &quot;And that is how Docker was born&quot;"></p>
 <p><small class="centered-label">I'd love to credit this meme, but I have no idea where it came from.</small></p>
 <p>There's just one problem though...</p>
 <p>Where does all that work that we've been casually discarding actually go? That IT department that we mentioned earlier is one place it could go, but then we've just moved the work from one place to another.
@@ -85,9 +88,9 @@ Maybe set up an enabling team that can kickstart teams that are onboarding and p
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

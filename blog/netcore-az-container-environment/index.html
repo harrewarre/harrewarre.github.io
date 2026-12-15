@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2019-05-04 </div>
@@ -30,7 +33,7 @@
 <p>Here's a little gotcha I ran into. A .net core app I wrote needs to run inside a container and the target was a Web App for Containers on the Azure platform. No big deal so far.</p>
 <p>The app also needs a few settings for it to do its work. We provide these via environment variables for maximum flexibility. After setting up some CI/CD stuff and deploying the app it wouldn't start because it wasn't loading the settings.</p>
 <p>But why?? The <a href="https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-2.2#hierarchical-configuration-data">spec</a> is pretty clear on how to write the keys for the settings in such a way that .net understands them.</p>
-<p><img src="settings.png" alt="Settings"></p>
+<p><img src="settings.png" alt="The setting Database:AuthKey renamed to Database__AuthKey, with a double underscore instead of the colon"></p>
 <p>So the secret sauce to this problem is replacing <code>:</code> in the settings for your app with <code>__</code> (that's 2 underscores). I managed to get to this by messing around (there were some other settings with just 1 <code>_</code> as well ...) and I wasn't able to find an official source for this.</p>
 <p>It probably has something to do with passing stuff on the command-line that launches the container and the arguments containing <code>:</code>-characters, I have no idea. Using <code>__</code> is what works right now 🙂</p>
 
@@ -49,9 +52,9 @@
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

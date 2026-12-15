@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2024-10-18 </div>
@@ -35,7 +38,7 @@ Using <code>cf set-env</code> to update the variable after the fact also did not
 <p>Thankfully, Cloud Foundry buildpacks have a solution for this.
 You can add a <code>.profile</code> file to the root of your project (from where <code>cf push</code> runs) and use that to run scripts during the release stage of the buildpack.</p>
 <p>The contents of the <code>.profile</code> ended up looking like this:</p>
-<pre class="language-shell"><code class="language-shell"><span class="token builtin class-name">export</span> <span class="token assign-left variable">PYTHONPATH</span><span class="token operator">=</span><span class="token variable">$PYTHONPATH</span><span class="token builtin class-name">:</span><span class="token environment constant">$HOME</span>/submodules/my-module</code></pre>
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token builtin class-name">export</span> <span class="token assign-left variable">PYTHONPATH</span><span class="token operator">=</span><span class="token variable">$PYTHONPATH</span><span class="token builtin class-name">:</span><span class="token environment constant">$HOME</span>/submodules/my-module</code></pre>
 <p>When the app is now deployed the buildpack will ensure that the <code>PYTHONPATH</code> is set correctly and the rest of the app can load the additional submodules.</p>
 <h2>Resources</h2>
 <ul>
@@ -51,9 +54,9 @@ You can add a <code>.profile</code> file to the root of your project (from where
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

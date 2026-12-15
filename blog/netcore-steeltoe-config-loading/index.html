@@ -9,100 +9,106 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2019-01-11 </div>
     <h1>Cloud Foundry configuration with SteelToe</h1>
 <p>I've been playing around with the <a href="https://steeltoe.io/">SteelToe</a> framework for .net apps on Cloud Foundry a bit and it's been nice overall (I'll probably write a few more posts about it at some point 😊). While playing around with it the configuration part of it I wasn't really liking the way settings can be read from the main configuration.</p>
 <p>Let's start with a really short primer on how the configuration system works. Cloud Foundry apps can be bound to services, doing so adds a reference to the bound service in the environment variables of the app that was bound. You can take a look at what is provided to an applications environment by running</p>
-<p>cf env <app-name></p>
+<pre tabindex="0" class="language-shell"><code class="language-shell">cf <span class="token function">env</span> <span class="token operator">&lt;</span>app-name<span class="token operator">></span></code></pre>
 <p>For this example we're interested in the <code>VCAP_SERVICES</code> section, because it contains a user provided service that I bound to this app:</p>
-<p>{
-&quot;VCAP_SERVICES&quot;: {
-&quot;user-provided&quot;: [
-{
-&quot;binding_name&quot;: null,
-&quot;credentials&quot;: {
-&quot;connectionString&quot;: &quot;&lt;...&gt;&quot;
-},
-&quot;instance_name&quot;: &quot;content-storage&quot;,
-&quot;label&quot;: &quot;user-provided&quot;,
-&quot;name&quot;: &quot;content-storage&quot;,
-&quot;syslog_drain_url&quot;: &quot;&quot;,
-&quot;tags&quot;: [],
-&quot;volume_mounts&quot;: []
-}
-]
-}
-}</p>
+<pre tabindex="0" class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"VCAP_SERVICES"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">"user-provided"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+            <span class="token punctuation">{</span>
+                <span class="token property">"binding_name"</span><span class="token operator">:</span> <span class="token null keyword">null</span><span class="token punctuation">,</span>
+                <span class="token property">"credentials"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+                    <span class="token property">"connectionString"</span><span class="token operator">:</span> <span class="token string">"&lt;...>"</span>
+                <span class="token punctuation">}</span><span class="token punctuation">,</span>
+                <span class="token property">"instance_name"</span><span class="token operator">:</span> <span class="token string">"content-storage"</span><span class="token punctuation">,</span>
+                <span class="token property">"label"</span><span class="token operator">:</span> <span class="token string">"user-provided"</span><span class="token punctuation">,</span>
+                <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"content-storage"</span><span class="token punctuation">,</span>
+                <span class="token property">"syslog_drain_url"</span><span class="token operator">:</span> <span class="token string">""</span><span class="token punctuation">,</span>
+                <span class="token property">"tags"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                <span class="token property">"volume_mounts"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">]</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
 <p>SteelToe has some extension methods than can help you load these into dictionaries to be used in your code. To load these settings, you need to do two things (this is for .NET Core 2.2). The first thing is add the Cloud Foundry configuration provider:</p>
-<p>WebHost.CreateDefaultBuilder(args)
-.ConfigureAppConfiguration((hostingContext, config) =&gt; {
-...
-config.AddCloudFoundry();
-...
-})
-.UseStartup<Startup>();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">WebHost<span class="token punctuation">.</span><span class="token function">CreateDefaultBuilder</span><span class="token punctuation">(</span>args<span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">ConfigureAppConfiguration</span><span class="token punctuation">(</span><span class="token punctuation">(</span>hostingContext<span class="token punctuation">,</span> config<span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+        <span class="token range operator">..</span><span class="token punctuation">.</span>
+        config<span class="token punctuation">.</span><span class="token function">AddCloudFoundry</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token range operator">..</span><span class="token punctuation">.</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token generic-method"><span class="token function">UseStartup</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>Startup<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>The next step is to let SteelToe add the settings to the service collection (in <code>Startup.cs</code>) as instances of <code>IOption&lt;T&gt;</code>.</p>
-<p>public void ConfigureServices(IServiceCollection services)
-{
-...
-services.ConfigureCloudFoundryOptions(Configuration);
-...
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">ConfigureServices</span><span class="token punctuation">(</span><span class="token class-name">IServiceCollection</span> services<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token range operator">..</span><span class="token punctuation">.</span>
+    services<span class="token punctuation">.</span><span class="token function">ConfigureCloudFoundryOptions</span><span class="token punctuation">(</span>Configuration<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token range operator">..</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span></code></pre>
 <p>It will add two instances that contain different things:</p>
-<p>IOptions<CloudFoundryApplicationOptions>
-IOptions<CloudFoundryServicesOptions></p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">IOptions<span class="token operator">&lt;</span>CloudFoundryApplicationOptions<span class="token operator">></span>
+IOptions<span class="token operator">&lt;</span>CloudFoundryServicesOptions<span class="token operator">></span></code></pre>
 <p>Because we're dealing with a service, we need <code>IOptions&lt;CloudFoundryServicesOptions&gt;</code>.</p>
 <p>When you inject the <code>IOptions&lt;CloudFoundryServicesOptions&gt;</code> you can dig around in the dictionaries it provides to get the settings you want, but that doesn't look very nice:</p>
-<p>_connectionString = serviceConfig.Value.Services[&quot;user-provided&quot;].First(s =&gt; s.Name == &quot;content-storage&quot;).Credentials[&quot;connectionString&quot;].Value;</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">_connectionString <span class="token operator">=</span> serviceConfig<span class="token punctuation">.</span>Value<span class="token punctuation">.</span>Services<span class="token punctuation">[</span><span class="token string">"user-provided"</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">First</span><span class="token punctuation">(</span>s <span class="token operator">=></span> s<span class="token punctuation">.</span>Name <span class="token operator">==</span> <span class="token string">"content-storage"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Credentials<span class="token punctuation">[</span><span class="token string">"connectionString"</span><span class="token punctuation">]</span><span class="token punctuation">.</span>Value<span class="token punctuation">;</span></code></pre>
 <p>I would rather inject a simpler object containing only the connectionstring, so here's a way to do this in the <code>ConfigureServices(...)</code> method in <code>Startup.cs</code>:</p>
 <p><small>A little side note: There is some discussion around the usefulnes of injecting <code>IOptions&lt;T&gt;</code> instead of just plain objects containing the properties. For this example I'm adding more <code>IOptions&lt;T&gt;</code> to the service collection you can easily adjust this to add POCOs instead of <code>IOptions&lt;T&gt;</code>.</small></p>
 <p>Add the following to the <code>ConfigureServices(...)</code> method in <code>Startup.cs</code>.</p>
-<p>services.AddSingleton(provider =&gt;
-{
-var cloudServiceConfig = Configuration.GetSection(&quot;vcap&quot;).Get<CloudFoundryServicesOptions>();
-var storageConnectionString = cloudServiceConfig.Services[&quot;user-provided&quot;].First(s =&gt; s.Name == &quot;content-storage&quot;).Credentials[&quot;connectionString&quot;].Value;</p>
-<p>var storageConfig = new StorageConfig();
-storageConfig.ConnectionString = storageConnectionString;</p>
-<p>return Options.Create(storageConfig);
-});</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp">services<span class="token punctuation">.</span><span class="token function">AddSingleton</span><span class="token punctuation">(</span>provider <span class="token operator">=></span>
+<span class="token punctuation">{</span>
+    <span class="token class-name"><span class="token keyword">var</span></span> cloudServiceConfig <span class="token operator">=</span> Configuration<span class="token punctuation">.</span><span class="token function">GetSection</span><span class="token punctuation">(</span><span class="token string">"vcap"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Get</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>CloudFoundryServicesOptions<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token class-name"><span class="token keyword">var</span></span> storageConnectionString <span class="token operator">=</span> cloudServiceConfig<span class="token punctuation">.</span>Services<span class="token punctuation">[</span><span class="token string">"user-provided"</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">First</span><span class="token punctuation">(</span>s <span class="token operator">=></span> s<span class="token punctuation">.</span>Name <span class="token operator">==</span> <span class="token string">"content-storage"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Credentials<span class="token punctuation">[</span><span class="token string">"connectionString"</span><span class="token punctuation">]</span><span class="token punctuation">.</span>Value<span class="token punctuation">;</span>
+
+    <span class="token class-name"><span class="token keyword">var</span></span> storageConfig <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">StorageConfig</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    storageConfig<span class="token punctuation">.</span>ConnectionString <span class="token operator">=</span> storageConnectionString<span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> Options<span class="token punctuation">.</span><span class="token function">Create</span><span class="token punctuation">(</span>storageConfig<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>So what is happening here? Let's walk through it.</p>
 <p>First, we read back the configuration that was just added:</p>
-<p>var cloudServiceConfig = Configuration.GetSection(&quot;vcap&quot;).Get<CloudFoundryServicesOptions>();</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> cloudServiceConfig <span class="token operator">=</span> Configuration<span class="token punctuation">.</span><span class="token function">GetSection</span><span class="token punctuation">(</span><span class="token string">"vcap"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Get</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>CloudFoundryServicesOptions<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p><code>vcap</code> is the name of the root property in the environment JSON that holds all the configuration.</p>
 <p>Then we fish out our connectionstring:</p>
-<p>var storageConnectionString = cloudServiceConfig.Services[&quot;user-provided&quot;].First(s =&gt; s.Name == &quot;content-storage&quot;).Credentials[&quot;connectionString&quot;].Value;</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> storageConnectionString <span class="token operator">=</span> cloudServiceConfig<span class="token punctuation">.</span>Services<span class="token punctuation">[</span><span class="token string">"user-provided"</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">First</span><span class="token punctuation">(</span>s <span class="token operator">=></span> s<span class="token punctuation">.</span>Name <span class="token operator">==</span> <span class="token string">"content-storage"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Credentials<span class="token punctuation">[</span><span class="token string">"connectionString"</span><span class="token punctuation">]</span><span class="token punctuation">.</span>Value<span class="token punctuation">;</span></code></pre>
 <p>And finally we create our object that hold the connectionstring and turn it into an instance of <code>Options&lt;T&gt;</code>:</p>
-<p>var storageConfig = new StorageConfig();
-storageConfig.ConnectionString = storageConnectionString;</p>
-<p>return Options.Create(storageConfig);</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> storageConfig <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">StorageConfig</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+storageConfig<span class="token punctuation">.</span>ConnectionString <span class="token operator">=</span> storageConnectionString<span class="token punctuation">;</span>
+
+<span class="token keyword">return</span> Options<span class="token punctuation">.</span><span class="token function">Create</span><span class="token punctuation">(</span>storageConfig<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 <p>The returned instance is added as a singleton to the service collection. Now you can inject the storage configuration on its own instead of the entire CF service configuration and you can replace this:</p>
-<p>public StorageService(IOptions<CloudFoundryServicesOptions> serviceConfig)
-{<br>
-_connectionString = serviceConfig.Value.Services[&quot;user-provided&quot;].First(s =&gt; s.Name == &quot;content-storage&quot;).Credentials[&quot;connectionString&quot;].Value;
-...
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token function">StorageService</span><span class="token punctuation">(</span><span class="token class-name">IOptions<span class="token punctuation">&lt;</span>CloudFoundryServicesOptions<span class="token punctuation">></span></span> serviceConfig<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>   
+    _connectionString <span class="token operator">=</span> serviceConfig<span class="token punctuation">.</span>Value<span class="token punctuation">.</span>Services<span class="token punctuation">[</span><span class="token string">"user-provided"</span><span class="token punctuation">]</span><span class="token punctuation">.</span><span class="token function">First</span><span class="token punctuation">(</span>s <span class="token operator">=></span> s<span class="token punctuation">.</span>Name <span class="token operator">==</span> <span class="token string">"content-storage"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>Credentials<span class="token punctuation">[</span><span class="token string">"connectionString"</span><span class="token punctuation">]</span><span class="token punctuation">.</span>Value<span class="token punctuation">;</span>
+    <span class="token range operator">..</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span></code></pre>
 <p>With this:</p>
-<p>public StorageService(IOptions<StorageConfig> storageConfig)
-{<br>
-_connectionString = storageConfig.Value.ConnectionString;
-...
-}</p>
+<pre tabindex="0" class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token function">StorageService</span><span class="token punctuation">(</span><span class="token class-name">IOptions<span class="token punctuation">&lt;</span>StorageConfig<span class="token punctuation">></span></span> storageConfig<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>   
+    _connectionString <span class="token operator">=</span> storageConfig<span class="token punctuation">.</span>Value<span class="token punctuation">.</span>ConnectionString<span class="token punctuation">;</span>
+    <span class="token range operator">..</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span></code></pre>
 <p>Now all the digging through dictionaries can stay in the <code>ConfigureServices(...)</code> method and we can use simple objects to read the configuration! Much nicer 👌</p>
 
     <div class="tags">
@@ -120,9 +126,9 @@ _connectionString = storageConfig.Value.ConnectionString;
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

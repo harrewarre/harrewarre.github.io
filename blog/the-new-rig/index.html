@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2015-09-23 </div>
@@ -41,7 +44,7 @@
 <h2>But why?</h2>
 <p>I picked the i5 over the i7 because I really have no use for all those Hyper threading cores. Games generally don't (not yet at least) utilize all the cores on a CPU so 4 is plenty. There is a K version of the same model but I have no interest in overclocking. The i7 might be a good choice for programming tasks, but since that took a back-seat to gaming the i5 was the way to go.</p>
 <p>The mainboard had to be a socket 1151 due to the Skylake CPU. I chose the H170 board because of its M.2 SATA Express capability. That bit is important because it allows me to install the SM951 SSD, holy crap is that thing fast!</p>
-<p><img src="download.jpg" alt="Samsung SM951"></p>
+<p><img src="download.jpg" alt="Samsung SM951 M.2 SSD"></p>
 <p>The SM951 is a solid state drive, but instead of using regular SATA, it runs directly on PCI Express (3.0 4x). That gives it super low latency and very high throughput. An in-depth review can be found <a href="http://www.tomshardware.com/reviews/samsung-sm951-m.2-pcie-ssd,4045.html">here at Tom's Hardware</a>. You could argue the necessity of a disk that fast in a gaming rig, but my games load SUPER fast now!</p>
 <p>I didn't spend a lot of time researching memory. It had to be DDR4 (Skylake/mainboard requirement) and the board supports 2133Mhz. There is still the option of XMP, but I haven't checked if I can boost the speed of the memory and the benefits of doing so.</p>
 <p>The bulk of the budget went into this thing, the graphics card. I wanted a card that would last me a good while, but also not break the bank entirely and I think this is a good middle-ground. I picked the R9 390 over its direct adversary: the Nvidia GTX970. It has twice the amount of memory which could come in handy for games that use very large textures and games like GTA-V that take full advantage of the memory to make the game world a more diverse place.</p>
@@ -61,9 +64,9 @@
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>

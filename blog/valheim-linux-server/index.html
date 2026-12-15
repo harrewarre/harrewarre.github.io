@@ -9,20 +9,23 @@
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
     <header>
-        <img src="/assets/img/me.jpeg"/> 
-      <h1>
+      <img src="/assets/img/me.jpeg" alt="">
+      
+      
+      <p class="site-name">
         <a href="/">harre.dev</a>
-      </h1>
+      </p>
     </header>
     <nav>
       <a href="/">home</a>
       <a href="/blog">blog</a>
       <a href="/about">about</a>
-      <a href="https://hachyderm.io/@harre" rel="me">me</a>
+      <a href="https://hachyderm.io/@harre" rel="me">mastodon</a>
       <a href="/feed.xml">rss</a>
     </nav>
+    <main id="content" tabindex="-1">
       
 <article>
     <div class="post-date">2021-09-12 </div>
@@ -34,7 +37,7 @@
 Follow the instructions on the <a href="https://developer.valvesoftware.com/wiki/SteamCMD#Linux.2FmacOS">wiki</a> to get it up and running.</p>
 <h2>Valheim</h2>
 <p>Now that SteamCMD is available, we can use it to download the gamefiles to the server.</p>
-<pre class="language-shell"><code class="language-shell">steamcmd +login anonymous +force_install_dir /home/steam/.steam/steamapps/common/valheim +app_update <span class="token number">896660</span> validate +exit</code></pre>
+<pre tabindex="0" class="language-shell"><code class="language-shell">steamcmd +login anonymous +force_install_dir /home/steam/.steam/steamapps/common/valheim +app_update <span class="token number">896660</span> validate +exit</code></pre>
 <p>Some things to note here:</p>
 <ul>
 <li>I've forced the install directory to something without spaces or other special crap in the name. This will make setting up systemd easier later.</li>
@@ -45,7 +48,7 @@ Follow the instructions on the <a href="https://developer.valvesoftware.com/wiki
 <p>There are some last changes before we can run the server.</p>
 <h2>Valheim server configuration</h2>
 <p>There is not a lot to change but it's a requirement if you want to set up things correctly. Browse to the folder where you installed the game and look for a file called <code>start_server.sh</code>. As instructed in the file, make a copy of it (for simplicity I've named mine <code>start_valheim.sh</code>). Here's what mine looks like:</p>
-<pre class="language-shell"><code class="language-shell"><span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">TERM</span></span><span class="token operator">=</span>xterm
+<pre tabindex="0" class="language-shell"><code class="language-shell"><span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">TERM</span></span><span class="token operator">=</span>xterm
 <span class="token builtin class-name">export</span> <span class="token assign-left variable">templdpath</span><span class="token operator">=</span><span class="token variable">$LD_LIBRARY_PATH</span>
 <span class="token builtin class-name">export</span> <span class="token assign-left variable">LD_LIBRARY_PATH</span><span class="token operator">=</span>./linux64:<span class="token variable">$LD_LIBRARY_PATH</span>
 <span class="token builtin class-name">export</span> <span class="token assign-left variable">SteamAppId</span><span class="token operator">=</span><span class="token number">892970</span>
@@ -62,7 +65,7 @@ Follow the instructions on the <a href="https://developer.valvesoftware.com/wiki
 <h2>Running the server</h2>
 <p>It's tempting now to just run the <code>start_valheim.sh</code> file and start gaming but that comes with a drawback. When you close your SSH session, your server will stop. To fix that we'll use systemd to run the gameserver for us (and even try to restart it should it for some reason crash or shut down).</p>
 <p>Here is the config file I'm using:</p>
-<pre class="language-text"><code class="language-text">[Unit]
+<pre tabindex="0" class="language-plaintext"><code class="language-plaintext">[Unit]
 Description=Valheim service
 Wants=network.target
 After=syslog.target network-online.target
@@ -86,11 +89,11 @@ WantedBy=multi-user.target</code></pre>
 <li>Check the server status and see if it's actually running: <code>sudo systemctl status valheim</code>.</li>
 </ol>
 <p>If everything was set up correctly, the output of step 4 will show a line that looks something like this (truncated for brevity):</p>
-<pre class="language-shell"><code class="language-shell">● valheim.service - Valheim <span class="token function">service</span>
+<pre tabindex="0" class="language-shell"><code class="language-shell">● valheim.service - Valheim <span class="token function">service</span>
     Loaded: loaded <span class="token punctuation">(</span>/etc/systemd/system/valheim.service<span class="token punctuation">;</span> enabled<span class="token punctuation">;</span> vendor preset: enabled<span class="token punctuation">)</span>
     Active: active <span class="token punctuation">(</span>running<span class="token punctuation">)</span></code></pre>
 <p>Should the server fail to start, use <a href="https://www.commandlinux.com/man-page/man1/journalctl.1.html">journalctl</a> to have a look a the logs. To get the last 20 lines for the valheim server, run the following:</p>
-<pre class="language-shell"><code class="language-shell">journalctl <span class="token parameter variable">-u</span> valheim <span class="token parameter variable">-n</span> <span class="token number">20</span></code></pre>
+<pre tabindex="0" class="language-shell"><code class="language-shell">journalctl <span class="token parameter variable">-u</span> valheim <span class="token parameter variable">-n</span> <span class="token number">20</span></code></pre>
 <p>This should give you enough insight to troubleshoot what's going wrong.</p>
 <h2>Wrapping up</h2>
 <p>At this point you should be able to use the public IP of your server to start playing! I don't know much about the resources required to keep everthing running smoothly but I've been running a server on a fairly modest 2-core/8GB RAM Linux (<code>Standard D2as_v4</code> on Azure) VM that can easily host a 4 player game.</p>
@@ -109,9 +112,9 @@ WantedBy=multi-user.target</code></pre>
     </div>
 </article>
 
+    </main>
     <footer>
       <p>© 2026 harre.dev</p>
     </footer>
-    </main>
   </body>
 </html>
