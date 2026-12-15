@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>harre.dev | Environment variables in an Azure Web App for Containers</title>
-    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="stylesheet" href="/assets/style/prism-okaidia.css">
+    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
@@ -37,19 +37,21 @@
 <p>So the secret sauce to this problem is replacing <code>:</code> in the settings for your app with <code>__</code> (that's 2 underscores). I managed to get to this by messing around (there were some other settings with just 1 <code>_</code> as well ...) and I wasn't able to find an official source for this.</p>
 <p>It probably has something to do with passing stuff on the command-line that launches the container and the arguments containing <code>:</code>-characters, I have no idea. Using <code>__</code> is what works right now 🙂</p>
 
-    <div class="tags">
+    
+    <ul class="tags" role="list">
         
-            docker
+        <li>docker</li>
         
-            containers
+        <li>containers</li>
         
-            dotnet core
+        <li>dotnet core</li>
         
-            azure
+        <li>azure</li>
         
-            itq
+        <li>itq</li>
         
-    </div>
+    </ul>
+    
 </article>
 
     </main>

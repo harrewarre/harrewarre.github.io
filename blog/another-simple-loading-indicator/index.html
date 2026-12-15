@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>harre.dev | Another simple loading indicator</title>
-    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="stylesheet" href="/assets/style/prism-okaidia.css">
+    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
@@ -42,13 +42,15 @@
 <p>To make the background move, or in this case, create the illusion of a spinning candy cane type thing, we use an <code>animation</code>. To describe the animation we use <code>@keyframes</code> with the name <code>rollaround</code> since that's what we used in the styles for the indicator itself. The <code>to</code> and <code>from</code> states move the background from top to bottom (0 to 100%) by adjusting the <code>background-position</code>. This is what creates the rotation illusion. To control the speed we can set the time 1 cycle of the animation takes, in this case 15 seconds for one whole cycle. Because we start the animation immediately we don't use any easing functions and just set the animation to run at a <code>linear</code> page. We also never want to stop animating so the duration is set to <code>infinite</code>.</p>
 <p>To make use of the indicator you can set the <code>active</code> and <code>hidden</code> classes in functions/callbacks that you know might take a little longer. By showing the indicator, your users will get a visual hint that something is happening and they need to wait just a bit longer.</p>
 
-    <div class="tags">
+    
+    <ul class="tags" role="list">
         
-            html
+        <li>html</li>
         
-            css
+        <li>css</li>
         
-    </div>
+    </ul>
+    
 </article>
 
     </main>

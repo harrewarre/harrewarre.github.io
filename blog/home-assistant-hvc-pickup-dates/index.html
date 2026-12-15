@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>harre.dev | HVC Trash pickup dates in Home Assistant</title>
-    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="stylesheet" href="/assets/style/prism-okaidia.css">
+    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
@@ -88,13 +88,15 @@ To get day counters we can create some template sensors that work with the dates
 <p>These custom sensors can go in any YAML file where you've defined <code>- platform: template</code> sensors. We take the timestamp of the pickup date and subtract the current timestamp. This gives us the number of seconds until the pickup date. We divide this by the number of seconds in a day (86400) and round up to the nearest integer. This gives us the number of days until the pickup date 😊</p>
 <p>From here you can update your UI and include these in your dashboards and automations. Enjoy!</p>
 
-    <div class="tags">
+    
+    <ul class="tags" role="list">
         
-            home assistant
+        <li>home assistant</li>
         
-            yaml
+        <li>yaml</li>
         
-    </div>
+    </ul>
+    
 </article>
 
     </main>

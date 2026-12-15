@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>harre.dev | Easy Windows Service debugging</title>
-    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="stylesheet" href="/assets/style/prism-okaidia.css">
+    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
@@ -116,17 +116,19 @@ seen it happen)</p>
 <p>If we don't block the thread, the program immediately exits and we won't be able to debug. This all assumes that you run all your heavy work on a new thread inside the service. Locking the start-up thread like this in a real service will cause it to never start (thats what the #if DEBUG is for). The Service Control manager in Windows waits for the OnStart(...) method to complete. Never completing it will cause a time-out and your service will never start.</p>
 <p>So, use with a little care but this should make your life a little easier.</p>
 
-    <div class="tags">
+    
+    <ul class="tags" role="list">
         
-            c#
+        <li>c#</li>
         
-            windows service
+        <li>windows service</li>
         
-            debugging
+        <li>debugging</li>
         
-            itq
+        <li>itq</li>
         
-    </div>
+    </ul>
+    
 </article>
 
     </main>

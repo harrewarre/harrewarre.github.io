@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>harre.dev | Multiple DbContext&#39;s with migrations on a single database</title>
-    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="stylesheet" href="/assets/style/prism-okaidia.css">
+    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
@@ -47,17 +47,19 @@
 <p>Open the class that represents the new <code>DbContext</code> and override the <code>OnModelCreating</code> method. This gives you access to the modelbuilder where you can set a default schema for this specific context. If you now <a href="https://msdn.microsoft.com/en-us/data/jj591621.aspx#enabling">enable migrations</a> on the context and <a href="https://msdn.microsoft.com/en-us/data/jj591621.aspx#generating">create the database</a> from the new model it will live in its own set of tables grouped by the default schema you gave it.</p>
 <p>And that's all there is to it. You now have a single database that is accessed by two different <code>DbContext</code>'s each with their own migration history.</p>
 
-    <div class="tags">
+    
+    <ul class="tags" role="list">
         
-            c#
+        <li>c#</li>
         
-            entity framework
+        <li>entity framework</li>
         
-            databases
+        <li>databases</li>
         
-            itq
+        <li>itq</li>
         
-    </div>
+    </ul>
+    
 </article>
 
     </main>

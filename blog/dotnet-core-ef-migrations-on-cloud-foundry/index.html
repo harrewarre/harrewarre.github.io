@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>harre.dev | Dotnet Core Entity Framework Migrations on Cloud Foundry</title>
-    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="stylesheet" href="/assets/style/prism-okaidia.css">
+    <link rel="stylesheet" href="/assets/style/theme.css">
     <link rel="icon" type="image/png" href="/assets/img/me.jpeg">
   </head>
   <body>
@@ -109,15 +109,17 @@ app<span class="token punctuation">.</span><span class="token function">Run</spa
 <p>The <code>dotnet_core_buildpack</code> does not seem (I was unable to find anything related to additional <code>dotnet</code> tools) to be able to use tools like <code>dotnet ef</code>. Using the solution outlined in this post you can work around not having the tools and instead let the application apply the migrations.</p>
 <p>You'll want to roll all this into some kind of CI/CD system because these manual steps are easy to mess up. See you in the next one!</p>
 
-    <div class="tags">
+    
+    <ul class="tags" role="list">
         
-            dotnet core
+        <li>dotnet core</li>
         
-            entity framework
+        <li>entity framework</li>
         
-            cloud foundry
+        <li>cloud foundry</li>
         
-    </div>
+    </ul>
+    
 </article>
 
     </main>
