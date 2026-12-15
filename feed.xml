@@ -7,6 +7,44 @@
     <description>Ramblings from a guy writing code and other stuff.</description>
     <language>en</language>
     <item>
+      <title>Don&#39;t go shopping hungry</title>
+      <link>https://harre.dev/blog/shopping-hungry/</link>
+      <description>&lt;h1&gt;Don&#39;t go shopping hungry&lt;/h1&gt;
+&lt;p&gt;You know how this goes. You skipped lunch, you still need to get groceries and suddenly everything in the store looks amazing. You went in for milk and bread, you come out with three bags of chips, some fancy cheese and a jar of something you can&#39;t pronounce. No milk.&lt;/p&gt;
+&lt;p&gt;I think a lot of organizations are building with AI like that right now.&lt;/p&gt;
+&lt;p&gt;Building stuff has become fast and (relatively speaking) cheap, so every idea is suddenly whitin reach. &amp;quot;Can we build it?&amp;quot; used to be a pretty decent filter, because the answer was often &amp;quot;not this year&amp;quot;. Now the answer is nearly always yes, and we&#39;re left with the question we should have been asking all along: &lt;strong&gt;do we even need this?&lt;/strong&gt;&lt;/p&gt;
+&lt;h2&gt;What ends up in the cart&lt;/h2&gt;
+&lt;p&gt;Without a shopping list you just grab whatever looks good. A chatbot here, an agent there, a couple of pilots because the demo was cool. Each of those can be perfectly fine by itself, but a cart full of snacks does not make a meal. You end up with a pile of separate tools that don&#39;t work together, and nobody remembers which problem they were supposed to solve.&lt;/p&gt;
+&lt;p&gt;Then you get to the checkout. Licenses, compute, and the people that have to keep it all going. That last one is easy to miss, because the building part was so cheap.&lt;/p&gt;
+&lt;p&gt;And then there&#39;s the stuff in the back of the fridge... Software goes bad if you don&#39;t look after it. It needs updates (especially with the hackening that&#39;s been going on recently and CVEs everywhere), support, and someone who still knows what it does. I wrote about teams getting stuck on that maintenance treadmill in &lt;a href=&quot;https://harre.dev/blog/infinite-innovation/&quot;&gt;Infinite innovation&lt;/a&gt;, and those teams had to build everything by hand! Imagine how quickly you can fill a fridge now. &lt;a href=&quot;https://harre.dev/blog/you-build-it-you-run-it/&quot;&gt;You build it, you run it&lt;/a&gt; still applies, also when an agent did most of the building.&lt;/p&gt;
+&lt;p&gt;The worst part? An hour later you&#39;re hungry again, because the actual problem is still sitting there.&lt;/p&gt;
+&lt;h2&gt;But what about all that creativity?&lt;/h2&gt;
+&lt;p&gt;There&#39;s another side to this. Are we confusing speed with creativity? It&#39;s becoming clear that (with the help of AI) skill and time are no longer the limit, the only limit left is the ideas we can come up with. Sounds great, but I&#39;m not so sure that it will bring creativity. Having infinite options doesn&#39;t tell you which one is any good. AI certainly (at least for now) &lt;a href=&quot;https://harre.dev/blog/day-2-llm-age/&quot;&gt;won&#39;t make anything tasteful&lt;/a&gt; and will paper over everything with the most average of designs and solutions.&lt;/p&gt;
+&lt;p&gt;I think creativity starts at the other end, with constraints. Not enough time, not enough money, the wrong tools. You can&#39;t have everything so you have to choose. Having that friction is what will lead to creative solutions.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://harre.dev/blog/fun-with-pico-8/&quot;&gt;Pico-8&lt;/a&gt; is a nice example. It&#39;s a tiny fantasy game console with limitations that are completely artificial. Nobody &lt;em&gt;has&lt;/em&gt; to work with 16 colors and a 128x128 screen anymore, and yet people make the most amazing little games with it. I&#39;d say because of those limits, not despite them.&lt;/p&gt;
+&lt;p&gt;Time and effort used to give us constraints for free. If building something took three months, you had to pick. That&#39;s mostly gone now, so we&#39;ll have to bring our own.&lt;/p&gt;
+&lt;h2&gt;Eat something first&lt;/h2&gt;
+&lt;p&gt;So before you load up, think about that (ancient) advice: don&#39;t go to the store hungry.
+Here&#39;s a good checklist, works for real shopping too!&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Eat first.&lt;/strong&gt; Know what problem you&#39;re solving before you start building.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Make a list.&lt;/strong&gt; Write down the use-cases and what you expect to get out of each one. If you can&#39;t come up with the second part, that&#39;s a hint.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Check the cupboard.&lt;/strong&gt; You probably already have a tool or platform that does this, or something close enough.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Set a budget.&lt;/strong&gt; For running and maintaining the thing, not just for building it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plan the meal.&lt;/strong&gt; Make sure the parts work together as one solution.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;None of this is new, and not even specific to AI. It&#39;s just a lot easier to skip when the building part takes an afternoon.&lt;/p&gt;
+&lt;p&gt;Does this mean you should stop trying things? Nah. &lt;a href=&quot;https://harre.dev/blog/are-you-failing-enough/&quot;&gt;Freedom to experiment&lt;/a&gt; is still super important, and a PoC that you throw away after a day is the free cheese sample at the counter. Have as many as you like! Just don&#39;t put the whole wheel in your cart because the sample was tasty.&lt;/p&gt;
+&lt;h2&gt;Anyway...&lt;/h2&gt;
+&lt;p&gt;There&#39;s one question I haven&#39;t figured out: does all this extra building power make us more creative, or do we just get more output?&lt;/p&gt;
+&lt;p&gt;My spidey sense says there are a lot of cases that are just more output but at the same time, you miss 100% of the shots you don&#39;t take. Keep experimenting, just don&#39;t put everything in the cart.&lt;/p&gt;
+&lt;p&gt;So just make that list, and have a sandwich before you go. 🥪&lt;/p&gt;
+</description>
+      <pubDate>Tue, 15 Dec 2026 01:00:00 GMT</pubDate>
+      <dc:creator>Sander Harrewijnen</dc:creator>
+      <guid>https://harre.dev/blog/shopping-hungry/</guid>
+    </item>
+    <item>
       <title>Switching from Linux to Mac</title>
       <link>https://harre.dev/blog/switch-to-mac/</link>
       <description>&lt;h1&gt;Switching from Linux to Mac&lt;/h1&gt;
@@ -475,22 +513,6 @@ It allows users to create and prioritize stories, tasks, and epics, and collabor
       <pubDate>Mon, 17 Mar 2025 01:00:00 GMT</pubDate>
       <dc:creator>Sander Harrewijnen</dc:creator>
       <guid>https://harre.dev/blog/pitoval-tracker-alternatives/</guid>
-    </item>
-    <item>
-      <title>Cloud Native Chronicles - Product Mindset</title>
-      <link>https://harre.dev/blog/chronicles-product-mindset/</link>
-      <description>&lt;h1&gt;Cloud Native Chronicles - Product Mindset&lt;/h1&gt;
-&lt;p&gt;A new episode launched on the Cloud Native Chronicles podcast and we&#39;re talking about Product Mindset.
-We&#39;re a bit all over the place with this one but I think the main message is clear: Think about what you want to build and for who.&lt;/p&gt;
-&lt;p&gt;In this episode of Cloud Native Chronicles, hosts Johan and Sander explore the concept of a product mindset in software development.&lt;/p&gt;
-&lt;p&gt;They discuss the differences between building software and creating a product, emphasizing the importance of understanding stakeholder needs and engaging with them throughout the development process.&lt;/p&gt;
-&lt;p&gt;The conversation highlights the significance of early feedback, iterative planning, and team collaboration, using Tesla as a case study to illustrate successful product development strategies.&lt;/p&gt;
-&lt;p&gt;The episode concludes with key takeaways on starting small and fostering a cultural shift towards agile methodologies.&lt;/p&gt;
-&lt;iframe style=&quot;border-radius:12px&quot; src=&quot;https://open.spotify.com/embed/episode/2snFo9vBKPjv9kCCZQUaqX/video?utm_source=generator&quot; width=&quot;624&quot; height=&quot;351&quot; frameBorder=&quot;0&quot; allowfullscreen=&quot;&quot; allow=&quot;autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
-</description>
-      <pubDate>Tue, 11 Mar 2025 01:00:00 GMT</pubDate>
-      <dc:creator>Sander Harrewijnen</dc:creator>
-      <guid>https://harre.dev/blog/chronicles-product-mindset/</guid>
     </item>
   </channel>
 </rss>
