@@ -7,6 +7,66 @@
     <description>Ramblings from a guy writing code and other stuff.</description>
     <language>en</language>
     <item>
+      <title>2026, another year in tech</title>
+      <link>https://harre.dev/blog/2026-another-year-in-tech/</link>
+      <description>&lt;h1&gt;2026, another year in tech&lt;/h1&gt;
+&lt;p&gt;And oh my what a year it was...&lt;/p&gt;
+&lt;h2&gt;(Yes...) AI&lt;/h2&gt;
+&lt;p&gt;AI was everywhere, still is, and it&#39;s even more mainstream judging by the amount of Christmas slop that&#39;s supposed to pass for digital Christmas cards.
+Looking back a little at the &lt;a href=&quot;https://harre.dev/blog/the-post-about-ai/&quot;&gt;Post about AI&lt;/a&gt;, my spider sense appears to be calibrated quite right about security and the whole dependency nightmare.&lt;/p&gt;
+&lt;p&gt;It&#39;s safe to say the world is on fire.
+Vulnerabilities, hacks, nothing is safe. We&#39;ll just need to deal with the mountains of unpaid technical debt.&lt;/p&gt;
+&lt;p&gt;Search, or better put, research is now fully delegated to &lt;s&gt;Claude&lt;/s&gt; LLMs for me. I hardly search for anything directly anymore unless I know it&#39;ll be faster than asking the clanker.&lt;/p&gt;
+&lt;p&gt;From what I can tell in my little bubble, there&#39;s still no definitive way to &amp;quot;use AI&amp;quot; for software development.
+Every week brings a new tool that does something a little different and it&#39;s all still a big experiment.
+I&#39;m working in three camps at the moment: Claude (just the app and CLI), local models that run on my Mac (with Opencode), and a mix of those using agent swarms on whatever tool is currently the new coolness.&lt;/p&gt;
+&lt;h2&gt;Work&lt;/h2&gt;
+&lt;p&gt;Right at the end of the year, as I was getting ready for PTO, a big change happened.
+I&#39;m switching roles within ITQ, after a long career as a consultant.
+I&#39;m moving to an AI team that will be (to start with) tasked with figuring out how/where AI can be best deployed and enabling teams to use it.
+In the future I expect to also help out with customers again but the start will be internally focused.&lt;/p&gt;
+&lt;p&gt;The industry name for this position would be (I think) &amp;quot;Forward Deployed Engineer&amp;quot;. Regardless of titles, I&#39;m really excited about this step!&lt;/p&gt;
+&lt;h2&gt;Personal fitness&lt;/h2&gt;
+&lt;p&gt;I&#39;ve dropped Whoop and switched to a Garmin Forerunner.
+Two reasons basically:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Cost, I think Whoop is fairly expensive for what it does.&lt;/li&gt;
+&lt;li&gt;Features, turns out a screen that can tell you stuff as you do the workout is really handy.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The thing I wanted to boost most was my running pace and the Garmin is clearly the better device for this (at least for me personally).
+For a little more than the price of a yearly Whoop subscription I could pick a Garmin Forerunner that has no recurring cost at all and that turned out to be the right choice.&lt;/p&gt;
+&lt;h2&gt;Linux to Mac&lt;/h2&gt;
+&lt;p&gt;I &lt;a href=&quot;https://harre.dev/blog/switch-to-mac/&quot;&gt;made the switch&lt;/a&gt;, primarily for the hardware Apple makes.
+There is a new contender on the field now though.
+Laptops with RTX Spark chips from Nvidia are entering the market, and those should also be really capable for local AI stuff.&lt;/p&gt;
+&lt;p&gt;The Framework 13 I was using before the Mac was nice but the premium hardware, combined with a similar (and sometimes better) software experience, was enough to pull me over.&lt;/p&gt;
+&lt;h2&gt;Hackery&lt;/h2&gt;
+&lt;p&gt;I started the year with a post about &lt;a href=&quot;https://harre.dev/blog/project-q9/&quot;&gt;Project Q9&lt;/a&gt;, the &lt;s&gt;quadruped&lt;/s&gt; robot dog that does tricks based on hand gestures.
+In there I said I&#39;d probably do another write-up once he learned some new things but never got around to it.
+He did learn some, though: he now has voice commands and can hold short conversations.
+He even appeared in the keynote of a Red Hat event in Paris!&lt;/p&gt;
+&lt;p&gt;The hackery didn&#39;t stop there! I now have a small personal assistant named Quip running on &lt;a href=&quot;https://wiki.dfrobot.com/dfr0992-en/&quot;&gt;a K10 development board&lt;/a&gt;.
+It&#39;s backed by a local model running on an Nvidia Jetson and it fully works.
+You can interact using voice directly or through text messaging via SimpleX.
+There are basic features like weather, todo and shopping lists, but I want to integrate it into my home automation system.
+The whole point of this exercise is to keep things fully local, the LLM, the tools, everything.
+Quip is currently using a small version of the Gemma 4 model series and it&#39;s been pretty reliable.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://harre.dev/blog/2026-another-year-in-tech/quip.jpg&quot; alt=&quot;Quip on a Unihiker K10 board: a sleepy cartoon face with big white glasses on a blue screen, with the text &amp;quot;Say: Hey Quip&amp;quot; below it&quot;&gt;
+&lt;small&gt;Quip, taking a nap until someone says &amp;quot;Hey Quip&amp;quot;.&lt;/small&gt;&lt;/p&gt;
+&lt;p&gt;End goal for Quip is to turn it into something my whole family can use, but for now I&#39;m limiting it to just myself to work out all the little bugs and odd behavior.
+Need to work on his appearance as well before that haha. It&#39;s a cool tech demo for now but this can grow into something really useful.&lt;/p&gt;
+&lt;h2&gt;Wrapping up...&lt;/h2&gt;
+&lt;p&gt;The AI train will keep going full steam ahead, bubble or no bubble. The cat is out of the AI-bag and not going back in.
+All this AI stuff does open the door to trying so much more. Quip would have been out of reach because of the time investment needed, but with AI assistance it&#39;s totally doable.&lt;/p&gt;
+&lt;p&gt;Fitness improvements are high on the list for 2027 as well.
+I&#39;ve been participating in some HYROX events and while I hate the name, I really like the format.&lt;/p&gt;
+&lt;p&gt;Anyway, a (late) Merry Christmas and a happy new year. See you on the other side!&lt;/p&gt;
+</description>
+      <pubDate>Tue, 29 Dec 2026 01:00:00 GMT</pubDate>
+      <dc:creator>Sander Harrewijnen</dc:creator>
+      <guid>https://harre.dev/blog/2026-another-year-in-tech/</guid>
+    </item>
+    <item>
       <title>Don&#39;t go shopping hungry</title>
       <link>https://harre.dev/blog/shopping-hungry/</link>
       <description>&lt;h1&gt;Don&#39;t go shopping hungry&lt;/h1&gt;
@@ -497,20 +557,6 @@ The conversation also touches on the balance between speed and reliability in so
       <pubDate>Fri, 28 Mar 2025 01:00:00 GMT</pubDate>
       <dc:creator>Sander Harrewijnen</dc:creator>
       <guid>https://harre.dev/blog/chronicles-10-minute-build/</guid>
-    </item>
-    <item>
-      <title>Pivotal Tracker alternatives</title>
-      <link>https://harre.dev/blog/pitoval-tracker-alternatives/</link>
-      <description>&lt;h1&gt;Pivotal Tracker alternatives&lt;/h1&gt;
-&lt;p&gt;Pivotal Tracker is an application designed to help teams manage their projects using agile methodologies.
-It allows users to create and prioritize stories, tasks, and epics, and collaborate in real-time with other developers.&lt;/p&gt;
-&lt;p&gt;Sadly, Pivotal Tracker is being shut down.&lt;/p&gt;
-&lt;p&gt;The &lt;a href=&quot;https://bye-tracker.net/&quot;&gt;linked site&lt;/a&gt; shows teams that are working hard to build the next iteration of this tool to allow teams to collaborate around a shared backlog of stories in real time.&lt;/p&gt;
-&lt;p&gt;https://bye-tracker.net/&lt;/p&gt;
-</description>
-      <pubDate>Mon, 17 Mar 2025 01:00:00 GMT</pubDate>
-      <dc:creator>Sander Harrewijnen</dc:creator>
-      <guid>https://harre.dev/blog/pitoval-tracker-alternatives/</guid>
     </item>
   </channel>
 </rss>
